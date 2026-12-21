@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Climate Atlas is a work in progress. Explore the released Earth's Greenery reference map and browse evidenced research across climate, oceans, land, ice, water, impacts, and responses."
+      content="Climate Atlas is a work in progress. Explore the released Earth's Greenery reference map and browse documented research foundations, source reviews, and plans across climate, oceans, land, ice, water, impacts, and responses."
     />
     <meta name="theme-color" content="#081a1c" />
     <link
@@ -14,11 +14,299 @@
       href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201%201%22%3E%3Crect%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f3d780%22%2F%3E%3C%2Fsvg%3E"
     />
     <title>Climate Atlas — Map, research library, methods, and roadmap</title>
-    <script type="module" crossorigin src="./assets/index-DrFGLLHR.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CDUJl19h.css">
+    <script type="module" crossorigin src="./assets/index-DZbAJQUU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BPE46mCD.css">
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div id="app"></div>
+    <div id="app">
+      <style>
+        .skip-link {
+          position: fixed;
+          z-index: 1000;
+          top: 0.75rem;
+          left: 0.75rem;
+          padding: 0.7rem 1rem;
+          color: #071411;
+          background: #f0e442;
+          border-radius: 0.4rem;
+          transform: translateY(-180%);
+        }
+        .skip-link:focus {
+          transform: translateY(0);
+        }
+        .fallback-shell {
+          min-height: 100vh;
+          padding: clamp(1rem, 4vw, 4rem);
+          color: #f4f7f2;
+          background:
+            radial-gradient(circle at 12% 0%, rgba(126, 224, 172, 0.14), transparent 28%),
+            #091a18;
+          font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+          line-height: 1.6;
+        }
+        .fallback-shell:focus {
+          outline: 3px solid #f0e442;
+          outline-offset: -3px;
+        }
+        .fallback-wrap {
+          width: min(76rem, 100%);
+          margin: 0 auto;
+        }
+        .fallback-shell h1,
+        .fallback-shell h2,
+        .fallback-shell h3,
+        .fallback-shell p {
+          margin-top: 0;
+        }
+        .fallback-shell h1 {
+          margin-bottom: 0.6rem;
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: clamp(3rem, 9vw, 6rem);
+          font-weight: 500;
+          letter-spacing: -0.05em;
+          line-height: 0.95;
+        }
+        .fallback-shell h2 {
+          margin-bottom: 0.8rem;
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: clamp(1.75rem, 4vw, 2.7rem);
+          font-weight: 500;
+        }
+        .fallback-shell h3 {
+          margin-bottom: 0.35rem;
+          font-size: 1rem;
+        }
+        .fallback-shell a {
+          color: #9ff0c4;
+          text-underline-offset: 0.18em;
+        }
+        .fallback-eyebrow {
+          margin-bottom: 0.45rem;
+          color: #7ee0ac;
+          font-size: 0.75rem;
+          font-weight: 800;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+        }
+        .fallback-notice,
+        .fallback-callout,
+        .fallback-section {
+          border: 1px solid rgba(184, 211, 201, 0.2);
+          border-radius: 0.75rem;
+          background: rgba(12, 40, 36, 0.88);
+        }
+        .fallback-notice {
+          margin-bottom: 2rem;
+          padding: 0.9rem 1rem;
+          color: #efe6bf;
+          border-color: rgba(240, 228, 165, 0.35);
+          background: rgba(72, 57, 23, 0.34);
+        }
+        .fallback-notice strong {
+          display: block;
+          margin-bottom: 0.25rem;
+          color: #fff3bd;
+          font-size: 0.75rem;
+          letter-spacing: 0.09em;
+          text-transform: uppercase;
+        }
+        .fallback-deck {
+          max-width: 52rem;
+          color: #c4d4ce;
+          font-size: 1.05rem;
+        }
+        .fallback-callout {
+          margin: 2rem 0;
+          padding: 1.2rem;
+          border-color: rgba(126, 224, 172, 0.45);
+        }
+        .fallback-callout p:last-child,
+        .fallback-section p:last-child {
+          margin-bottom: 0;
+        }
+        .fallback-section {
+          margin-top: 1rem;
+          padding: clamp(1rem, 3vw, 1.6rem);
+        }
+        .fallback-grid,
+        .fallback-topics,
+        .fallback-resources {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.75rem;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+        .fallback-card,
+        .fallback-topic,
+        .fallback-resources li {
+          min-width: 0;
+          padding: 0.9rem;
+          border: 1px solid rgba(184, 211, 201, 0.16);
+          border-radius: 0.55rem;
+          background: rgba(255, 255, 255, 0.025);
+        }
+        .fallback-topic strong,
+        .fallback-topic span {
+          display: block;
+        }
+        .fallback-topic span {
+          margin-top: 0.35rem;
+          color: #b9ccc5;
+          font-size: 0.82rem;
+        }
+        .fallback-roadmap li + li,
+        .fallback-boundary li + li {
+          margin-top: 0.5rem;
+        }
+        @media (max-width: 640px) {
+          .fallback-shell {
+            padding: 1rem;
+          }
+          .fallback-grid,
+          .fallback-topics,
+          .fallback-resources {
+            grid-template-columns: 1fr;
+          }
+        }
+      </style>
+      <main id="main-content" class="fallback-shell" tabindex="-1">
+        <div class="fallback-wrap">
+          <aside class="fallback-notice" role="note" aria-label="Work in progress">
+            <strong>Work in progress</strong>
+            The Climate Atlas is under construction and remains a work in progress. Earth's Greenery is the only live mapped module; the research library describes documented research foundations, source reviews, and plans without presenting them as released data.
+          </aside>
+
+          <header>
+            <p class="fallback-eyebrow">Public Atlas text fallback</p>
+            <h1>Climate Atlas</h1>
+            <p class="fallback-deck">
+              A source-explicit view of the whole project: one released map, documented research and plans, and clear boundaries between public evidence and work that has not passed release review.
+            </p>
+          </header>
+
+          <section class="fallback-callout" aria-labelledby="fallback-map-title">
+            <h2 id="fallback-map-title">The interactive map requires JavaScript</h2>
+            <p>
+              Enable JavaScript to use the map, layer controls, provenance dialogs, and feature inspection. This text fallback describes public status and methods; it does not make any research-only topic a live layer.
+            </p>
+          </section>
+
+          <section class="fallback-section" aria-labelledby="fallback-release-title">
+            <p class="fallback-eyebrow">Released now</p>
+            <h2 id="fallback-release-title">Earth's Greenery</h2>
+            <div class="fallback-grid">
+              <article class="fallback-card">
+                <h3>Established public evidence</h3>
+                <p>
+                  Nine independent reference layers cover terrestrial cover, NDVI greenness, cropland, permanent wetlands, wetland context, mangroves, sampled seagrass observations, a one-day chlorophyll proxy, and reported restoration initiatives.
+                </p>
+              </article>
+              <article class="fallback-card">
+                <h3>Limits</h3>
+                <p>
+                  Layer dates and evidence types remain separate. These are fixed, coarse reference snapshots—not live feeds, one synchronized measure of Earth, or emergency or local decision information. Missing coverage is not zero or proof of absence.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section class="fallback-section" aria-labelledby="fallback-library-title">
+            <p class="fallback-eyebrow">Documented scope</p>
+            <h2 id="fallback-library-title">Research library</h2>
+            <p>
+              Status labels describe publication maturity: a live map has passed release review; a research foundation has a bounded method and source basis; research history summarizes reviewed reports or sources; source review is still selecting and testing candidates; planned work has not completed evidence, rights, validation, and publication gates.
+            </p>
+            <ul class="fallback-topics">
+              <li class="fallback-topic" data-theme-id="greenery" data-status-label="Live mapped module"><strong>Earth's Greenery</strong><span>Live mapped module</span></li>
+              <li class="fallback-topic" data-theme-id="oceans" data-status-label="Research foundation · no public layer"><strong>Oceans</strong><span>Research foundation · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="coasts-sea-level" data-status-label="Research history · no public layer"><strong>Coasts &amp; sea level</strong><span>Research history · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="temperature-atmosphere" data-status-label="Research history · no public layer"><strong>Temperature &amp; atmosphere</strong><span>Research history · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="global-indicators" data-status-label="Research history · no public layer"><strong>Global indicators &amp; historical assessments</strong><span>Research history · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="physical-system-history" data-status-label="Research history · no public layer"><strong>Regional climate, paleoclimate, forcing &amp; sensitivity</strong><span>Research history · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="carbon-energy" data-status-label="Research history · no public layer"><strong>Carbon, greenhouse gases &amp; energy balance</strong><span>Research history · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="rainfall-water" data-status-label="Source review · no public layer"><strong>Rainfall, water cycle &amp; extremes</strong><span>Source review · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="fire" data-status-label="Work in progress · no public layer"><strong>Fire &amp; wildfire</strong><span>Work in progress · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="ice" data-status-label="Planned · no public layer"><strong>Ice &amp; cryosphere</strong><span>Planned · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="land-change" data-status-label="Planned · no public layer"><strong>Agriculture, pasture, carbon &amp; land change</strong><span>Planned · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="change-through-time" data-status-label="Planned · no public layer"><strong>Change through time</strong><span>Planned · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="impacts-adaptation" data-status-label="Research history · no public layer"><strong>Impacts, risk &amp; adaptation</strong><span>Research history · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="mitigation" data-status-label="Research history · no public layer"><strong>Mitigation pathways</strong><span>Research history · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="climate-projects" data-status-label="Planned · no public layer"><strong>Climate projects &amp; infrastructure</strong><span>Planned · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="country-context" data-status-label="In development · no public layer"><strong>Countries &amp; territories</strong><span>In development · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="economics" data-status-label="Future research · no public layer"><strong>Economics &amp; prosperity</strong><span>Future research · no public layer</span></li>
+            </ul>
+          </section>
+
+          <section class="fallback-section" aria-labelledby="fallback-method-title">
+            <p class="fallback-eyebrow">Evidence before appearance</p>
+            <h2 id="fallback-method-title">How to read the Atlas</h2>
+            <div class="fallback-grid">
+              <article class="fallback-card"><h3>Purpose</h3><p>Each topic separates its purpose from what evidence or method work currently exists.</p></article>
+              <article class="fallback-card"><h3>Established versus provisional</h3><p>A source link or plan can frame research without becoming a frozen dataset, validated value, or released layer.</p></article>
+              <article class="fallback-card"><h3>Missing is not negative</h3><p>No observation, unavailable coverage, zero, absence, and a valid nonpositive measurement are different states.</p></article>
+              <article class="fallback-card"><h3>Integrity is bounded</h3><p>Named snapshots and checksums protect identity; they do not prove scientific truth, completeness, or fitness for a decision.</p></article>
+            </div>
+          </section>
+
+          <section class="fallback-section" aria-labelledby="fallback-roadmap-title">
+            <p class="fallback-eyebrow">No silent promotion</p>
+            <h2 id="fallback-roadmap-title">Roadmap &amp; known gaps</h2>
+            <ol class="fallback-roadmap">
+              <li><strong>Public now — Keep Greenery exact and usable:</strong> keep the nine Greenery layers, dates, provenance, limitations, no-data meaning, controls, and compatibility path exact.</li>
+              <li><strong>Research foundations — Maintain bounded topic overviews:</strong> retain reviewed summaries without implying layer availability.</li>
+              <li><strong>Source preservation — Freeze provider-native evidence:</strong> preserve exact provider versions, retrieval records, checksums, methods, rights, and limitations.</li>
+              <li><strong>Scientific review — Validate values and comparisons:</strong> document uncertainty and keep project-derived calculations separate.</li>
+              <li><strong>Publication review — Clear rights and public behavior:</strong> confirm attribution, accessibility, mobile and browser behavior, neutral cartography, and missing-data language.</li>
+              <li><strong>Future programs — Country context and prosperity:</strong> these remain preliminary; no boundary package, indicator family, ranking, or company view is public.</li>
+            </ol>
+          </section>
+
+          <section class="fallback-section" aria-labelledby="fallback-resources-title">
+            <p class="fallback-eyebrow">Verified public context</p>
+            <h2 id="fallback-resources-title">Official source resources</h2>
+            <ul class="fallback-resources">
+              <li><a href="https://www.earthdata.nasa.gov/">NASA Earthdata</a></li>
+              <li><a href="https://www.globalmangrovewatch.org/">Global Mangrove Watch</a></li>
+              <li><a href="https://obis.org/">Ocean Biodiversity Information System</a></li>
+              <li><a href="https://wmo.int/publication-series/state-of-global-climate">WMO State of the Global Climate</a></li>
+              <li><a href="https://www.ipcc.ch/reports/">IPCC reports</a></li>
+              <li><a href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/">IPCC Ocean, Cryosphere and Sea Level Change</a></li>
+              <li><a href="https://data.giss.nasa.gov/gistemp/">NASA GISTEMP</a></li>
+              <li><a href="https://www.metoffice.gov.uk/hadobs/hadcrut5/">HadCRUT5</a></li>
+              <li><a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means?tab=overview">Copernicus ERA5 monthly means</a></li>
+              <li><a href="https://www.ncei.noaa.gov/products/climate-data-records/global-ocean-heat-content">NOAA Global Ocean Heat Content</a></li>
+              <li><a href="https://www.argodatamgt.org/DataAccess.html">Argo data access</a></li>
+              <li><a href="https://podaac.jpl.nasa.gov/dataset/MERGED_TP_J1_OSTM_OST_GMSL_ASCII_V52">NASA/JPL merged satellite sea-level record</a></li>
+              <li><a href="https://psmsl.org/data/">Permanent Service for Mean Sea Level</a></li>
+              <li><a href="https://gml.noaa.gov/ccgg/trends/global.html">NOAA global greenhouse-gas trends</a></li>
+              <li><a href="https://gml.noaa.gov/aggi/aggi.html">NOAA Annual Greenhouse Gas Index</a></li>
+              <li><a href="https://www.ncei.noaa.gov/products/global-precipitation-climatology-project">NOAA Global Precipitation Climatology Project</a></li>
+              <li><a href="https://firms.modaps.eosdis.nasa.gov/content/active_fire/">NASA FIRMS source context</a></li>
+              <li><a href="https://nsidc.org/data/g02135/versions/4">NSIDC Sea Ice Index v4</a></li>
+              <li><a href="https://wgms.ch/data_databaseversions/">World Glacier Monitoring Service</a></li>
+              <li><a href="https://www.ipcc.ch/srccl/">IPCC Climate Change and Land</a></li>
+              <li><a href="https://www.ipcc.ch/report/ar6/wg2/">IPCC Working Group II</a></li>
+              <li><a href="https://www.ipcc.ch/report/ar6/wg3/">IPCC Working Group III</a></li>
+              <li><a href="https://projects.worldbank.org/en/projects-operations/projects-home">World Bank Projects &amp; Operations</a></li>
+              <li><a href="https://www.naturalearthdata.com/">Natural Earth</a></li>
+            </ul>
+          </section>
+
+          <section class="fallback-section" aria-labelledby="fallback-boundary-title">
+            <p class="fallback-eyebrow">Public boundary</p>
+            <h2 id="fallback-boundary-title">Not in the public Atlas</h2>
+            <ul class="fallback-boundary">
+              <li>Unfrozen or unapproved datasets, derived values, synthetic fixtures, and private country derivatives.</li>
+              <li>Private extracts, draft findings, review records, source archives, processing receipts, room or Drive identifiers, and custody records.</li>
+              <li>Separate Air-Conditioning, Climate Resilience &amp; Growth, and Climate Impact Lookup work, which are not Atlas modules.</li>
+              <li>Emergency-use claims, private demos, or papers without publication authorization.</li>
+            </ul>
+          </section>
+        </div>
+      </main>
+    </div>
   </body>
 </html>
