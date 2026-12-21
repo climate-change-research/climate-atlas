@@ -14,8 +14,8 @@
       href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201%201%22%3E%3Crect%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f3d780%22%2F%3E%3C%2Fsvg%3E"
     />
     <title>Climate Atlas — Map, research library, methods, and roadmap</title>
-    <script type="module" crossorigin src="./assets/index-DZbAJQUU.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BPE46mCD.css">
+    <script type="module" crossorigin src="./assets/index-tgATPf2H.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-AEPYJIUE.css">
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -80,6 +80,16 @@
         .fallback-shell a {
           color: #9ff0c4;
           text-underline-offset: 0.18em;
+        }
+        .fallback-notebook-link {
+          display: inline-block;
+          margin-top: 0.4rem;
+          padding: 0.7rem 0.9rem;
+          color: #071611 !important;
+          font-weight: 800;
+          text-decoration: none;
+          border-radius: 0.45rem;
+          background: #8be5b3;
         }
         .fallback-eyebrow {
           margin-bottom: 0.45rem;
@@ -152,6 +162,15 @@
         .fallback-topic span {
           display: block;
         }
+        .fallback-topic a {
+          display: block;
+          color: inherit;
+          text-decoration: none;
+        }
+        .fallback-topic a:hover strong,
+        .fallback-topic a:focus-visible strong {
+          color: #9ff0c4;
+        }
         .fallback-topic span {
           margin-top: 0.35rem;
           color: #b9ccc5;
@@ -213,6 +232,15 @@
             </div>
           </section>
 
+          <section class="fallback-section" aria-labelledby="fallback-notebook-title">
+            <p class="fallback-eyebrow">Experiments, questions &amp; gaps</p>
+            <h2 id="fallback-notebook-title">Research notebook — work in progress</h2>
+            <p>
+              Read the static, topic-indexed record of verified scope, preliminary experiments, planned research, withheld material, official sources, unknowns, and next questions. The notebook works without JavaScript or WebGL and does not promote unfinished work into a live layer.
+            </p>
+            <a class="fallback-notebook-link" href="./research-notebook.html">Open the research notebook</a>
+          </section>
+
           <section class="fallback-section" aria-labelledby="fallback-library-title">
             <p class="fallback-eyebrow">Documented scope</p>
             <h2 id="fallback-library-title">Research library</h2>
@@ -220,23 +248,23 @@
               Status labels describe publication maturity: a live map has passed release review; a research foundation has a bounded method and source basis; research history summarizes reviewed reports or sources; source review is still selecting and testing candidates; planned work has not completed evidence, rights, validation, and publication gates.
             </p>
             <ul class="fallback-topics">
-              <li class="fallback-topic" data-theme-id="greenery" data-status-label="Live mapped module"><strong>Earth's Greenery</strong><span>Live mapped module</span></li>
-              <li class="fallback-topic" data-theme-id="oceans" data-status-label="Research foundation · no public layer"><strong>Oceans</strong><span>Research foundation · no public layer</span></li>
-              <li class="fallback-topic" data-theme-id="coasts-sea-level" data-status-label="Research history · no public layer"><strong>Coasts &amp; sea level</strong><span>Research history · no public layer</span></li>
-              <li class="fallback-topic" data-theme-id="temperature-atmosphere" data-status-label="Research history · no public layer"><strong>Temperature &amp; atmosphere</strong><span>Research history · no public layer</span></li>
-              <li class="fallback-topic" data-theme-id="global-indicators" data-status-label="Research history · no public layer"><strong>Global indicators &amp; historical assessments</strong><span>Research history · no public layer</span></li>
-              <li class="fallback-topic" data-theme-id="physical-system-history" data-status-label="Research history · no public layer"><strong>Regional climate, paleoclimate, forcing &amp; sensitivity</strong><span>Research history · no public layer</span></li>
-              <li class="fallback-topic" data-theme-id="carbon-energy" data-status-label="Research history · no public layer"><strong>Carbon, greenhouse gases &amp; energy balance</strong><span>Research history · no public layer</span></li>
-              <li class="fallback-topic" data-theme-id="rainfall-water" data-status-label="Source review · no public layer"><strong>Rainfall, water cycle &amp; extremes</strong><span>Source review · no public layer</span></li>
-              <li class="fallback-topic" data-theme-id="fire" data-status-label="Work in progress · no public layer"><strong>Fire &amp; wildfire</strong><span>Work in progress · no public layer</span></li>
-              <li class="fallback-topic" data-theme-id="ice" data-status-label="Planned · no public layer"><strong>Ice &amp; cryosphere</strong><span>Planned · no public layer</span></li>
-              <li class="fallback-topic" data-theme-id="land-change" data-status-label="Planned · no public layer"><strong>Agriculture, pasture, carbon &amp; land change</strong><span>Planned · no public layer</span></li>
-              <li class="fallback-topic" data-theme-id="change-through-time" data-status-label="Planned · no public layer"><strong>Change through time</strong><span>Planned · no public layer</span></li>
-              <li class="fallback-topic" data-theme-id="impacts-adaptation" data-status-label="Research history · no public layer"><strong>Impacts, risk &amp; adaptation</strong><span>Research history · no public layer</span></li>
-              <li class="fallback-topic" data-theme-id="mitigation" data-status-label="Research history · no public layer"><strong>Mitigation pathways</strong><span>Research history · no public layer</span></li>
-              <li class="fallback-topic" data-theme-id="climate-projects" data-status-label="Planned · no public layer"><strong>Climate projects &amp; infrastructure</strong><span>Planned · no public layer</span></li>
-              <li class="fallback-topic" data-theme-id="country-context" data-status-label="In development · no public layer"><strong>Countries &amp; territories</strong><span>In development · no public layer</span></li>
-              <li class="fallback-topic" data-theme-id="economics" data-status-label="Future research · no public layer"><strong>Economics &amp; prosperity</strong><span>Future research · no public layer</span></li>
+              <li class="fallback-topic" data-theme-id="greenery" data-status-label="Live mapped module"><a href="./research-notebook.html#topic-greenery"><strong>Earth's Greenery</strong><span>Live mapped module</span></a></li>
+              <li class="fallback-topic" data-theme-id="oceans" data-status-label="Research foundation · no public layer"><a href="./research-notebook.html#topic-oceans-coasts"><strong>Oceans</strong><span>Research foundation · no public layer</span></a></li>
+              <li class="fallback-topic" data-theme-id="coasts-sea-level" data-status-label="Research history · no public layer"><a href="./research-notebook.html#topic-oceans-coasts"><strong>Coasts &amp; sea level</strong><span>Research history · no public layer</span></a></li>
+              <li class="fallback-topic" data-theme-id="temperature-atmosphere" data-status-label="Research history · no public layer"><a href="./research-notebook.html#topic-temperature-assessments"><strong>Temperature &amp; atmosphere</strong><span>Research history · no public layer</span></a></li>
+              <li class="fallback-topic" data-theme-id="global-indicators" data-status-label="Research history · no public layer"><a href="./research-notebook.html#topic-temperature-assessments"><strong>Global indicators &amp; historical assessments</strong><span>Research history · no public layer</span></a></li>
+              <li class="fallback-topic" data-theme-id="physical-system-history" data-status-label="Research history · no public layer"><a href="./research-notebook.html#topic-temperature-assessments"><strong>Regional climate, paleoclimate, forcing &amp; sensitivity</strong><span>Research history · no public layer</span></a></li>
+              <li class="fallback-topic" data-theme-id="carbon-energy" data-status-label="Research history · no public layer"><a href="./research-notebook.html#topic-temperature-assessments"><strong>Carbon, greenhouse gases &amp; energy balance</strong><span>Research history · no public layer</span></a></li>
+              <li class="fallback-topic" data-theme-id="rainfall-water" data-status-label="Source review · no public layer"><a href="./research-notebook.html#topic-rainfall-water"><strong>Rainfall, water cycle &amp; extremes</strong><span>Source review · no public layer</span></a></li>
+              <li class="fallback-topic" data-theme-id="fire" data-status-label="Work in progress · no public layer"><a href="./research-notebook.html#topic-fire"><strong>Fire &amp; wildfire</strong><span>Work in progress · no public layer</span></a></li>
+              <li class="fallback-topic" data-theme-id="ice" data-status-label="Planned · no public layer"><a href="./research-notebook.html#topic-ice"><strong>Ice &amp; cryosphere</strong><span>Planned · no public layer</span></a></li>
+              <li class="fallback-topic" data-theme-id="land-change" data-status-label="Planned · no public layer"><a href="./research-notebook.html#topic-change-land"><strong>Agriculture, pasture, carbon &amp; land change</strong><span>Planned · no public layer</span></a></li>
+              <li class="fallback-topic" data-theme-id="change-through-time" data-status-label="Planned · no public layer"><a href="./research-notebook.html#topic-change-land"><strong>Change through time</strong><span>Planned · no public layer</span></a></li>
+              <li class="fallback-topic" data-theme-id="impacts-adaptation" data-status-label="Research history · no public layer"><a href="./research-notebook.html#topic-temperature-assessments"><strong>Impacts, risk &amp; adaptation</strong><span>Research history · no public layer</span></a></li>
+              <li class="fallback-topic" data-theme-id="mitigation" data-status-label="Research history · no public layer"><a href="./research-notebook.html#topic-temperature-assessments"><strong>Mitigation pathways</strong><span>Research history · no public layer</span></a></li>
+              <li class="fallback-topic" data-theme-id="climate-projects" data-status-label="Planned · no public layer"><a href="./research-notebook.html#topic-climate-projects"><strong>Climate projects &amp; infrastructure</strong><span>Planned · no public layer</span></a></li>
+              <li class="fallback-topic" data-theme-id="country-context" data-status-label="In development · no public layer"><a href="./research-notebook.html#topic-countries"><strong>Countries &amp; territories</strong><span>In development · no public layer</span></a></li>
+              <li class="fallback-topic" data-theme-id="economics" data-status-label="Future research · no public layer"><a href="./research-notebook.html#topic-economics"><strong>Economics &amp; prosperity</strong><span>Future research · no public layer</span></a></li>
             </ul>
           </section>
 
@@ -267,6 +295,9 @@
           <section class="fallback-section" aria-labelledby="fallback-resources-title">
             <p class="fallback-eyebrow">Verified public context</p>
             <h2 id="fallback-resources-title">Official source resources</h2>
+            <p>
+              These are first-party reference routes. A public link does not mean Climate Atlas acquired, analyzed, admitted, endorsed, or republished the provider dataset.
+            </p>
             <ul class="fallback-resources">
               <li><a href="https://www.earthdata.nasa.gov/">NASA Earthdata</a></li>
               <li><a href="https://www.globalmangrovewatch.org/">Global Mangrove Watch</a></li>
@@ -292,6 +323,36 @@
               <li><a href="https://www.ipcc.ch/report/ar6/wg3/">IPCC Working Group III</a></li>
               <li><a href="https://projects.worldbank.org/en/projects-operations/projects-home">World Bank Projects &amp; Operations</a></li>
               <li><a href="https://www.naturalearthdata.com/">Natural Earth</a></li>
+              <li><a href="https://doi.org/10.5067/MODIS/MOD13A3.061">MOD13A3.061 DOI record</a></li>
+              <li><a href="https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=MOD13A3&amp;version=061&amp;page_size=5">MOD13A3.061 NASA CMR record</a></li>
+              <li><a href="https://search.earthdata.nasa.gov/search/granules?p=C2327962326-LPCLOUD">MOD13A3.061 NASA Earthdata Search record</a></li>
+              <li><a href="https://gibs.earthdata.nasa.gov/colormaps/v1.3/MODIS_L3_NDVI.xml">NASA GIBS MODIS NDVI colour map</a></li>
+              <li><a href="https://nasa-gibs.github.io/gibs-api-docs/#data-use-guidance-and-acknowledgements">NASA GIBS data-use guidance</a></li>
+              <li><a href="https://www.ncei.noaa.gov/products/climate-data-records/normalized-difference-vegetation-index">NOAA AVHRR–VIIRS NDVI Climate Data Record</a></li>
+              <li><a href="https://firms.modaps.eosdis.nasa.gov/content/descriptions/FIRMS_VIIRS_Firehotspots.html">NASA FIRMS VIIRS limitations</a></li>
+              <li><a href="https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=MCD64A1&amp;version=061&amp;page_size=5">MCD64A1.061 NASA CMR record</a></li>
+              <li><a href="https://nsidc.org/data/g02202/versions/6">NOAA/NSIDC Sea Ice Concentration CDR v6</a></li>
+              <li><a href="https://www.metoffice.gov.uk/hadobs/hadisst/">Met Office HadISST</a></li>
+              <li><a href="https://psl.noaa.gov/data/20thC_Rean/">NOAA 20th Century Reanalysis</a></li>
+              <li><a href="https://luh.umd.edu/">Land-Use Harmonization 2</a></li>
+              <li><a href="https://www.ncei.noaa.gov/products/ocean-heat-salt-sea-level">NOAA Ocean Heat, Salt Content and Sea Level Anomalies</a></li>
+              <li><a href="https://www.ncei.noaa.gov/access/global-ocean-heat-content/index2.html">NOAA Global Ocean Heat and Salt Content data index</a></li>
+              <li><a href="https://cmr.earthdata.nasa.gov/virtual-directory/collections/C2902359309-POCLOUD">NASA CMR GMSL Version 5.2 record</a></li>
+              <li><a href="https://search.earthdata.nasa.gov/search/granules?p=C2902359309-POCLOUD">NASA Earthdata Search GMSL Version 5.2 record</a></li>
+              <li><a href="https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv3/">GLODAPv3</a></li>
+              <li><a href="https://rapid.ac.uk/rapid-26degn-array">RAPID 26°N array</a></li>
+              <li><a href="https://climate.esa.int/en/projects/ocean-colour/">ESA Ocean Colour Climate Change Initiative</a></li>
+              <li><a href="https://goosocean.org/what-we-do/framework/essential-ocean-variables/">GOOS Essential Ocean Variables</a></li>
+              <li><a href="https://wmo.int/publication-series/state-of-global-water-resources">WMO State of Global Water Resources</a></li>
+              <li><a href="https://www.unep.org/en/publication-series/adaptation-gap-report">UNEP Adaptation Gap Report</a></li>
+              <li><a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/">Natural Earth Admin-0 Countries</a></li>
+              <li><a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth terms of use</a></li>
+              <li><a href="https://www.naturalearthdata.com/about/disputed-boundaries-policy/">Natural Earth disputed-boundaries policy</a></li>
+              <li><a href="https://unstats.un.org/unsd/econstats/national-accounts/">UN National Accounts</a></li>
+              <li><a href="https://datatopics.worldbank.org/world-development-indicators/">World Development Indicators</a></li>
+              <li><a href="https://unfccc.int/process-and-meetings/transparency-and-reporting/greenhouse-gas-data">UNFCCC greenhouse-gas data</a></li>
+              <li><a href="https://edgar.jrc.ec.europa.eu/">EDGAR emissions database</a></li>
+              <li><a href="https://ghgprotocol.org/standards-guidance">Greenhouse Gas Protocol standards and guidance</a></li>
             </ul>
           </section>
 
@@ -301,7 +362,7 @@
             <ul class="fallback-boundary">
               <li>Unfrozen or unapproved datasets, derived values, synthetic fixtures, and private country derivatives.</li>
               <li>Private extracts, draft findings, review records, source archives, processing receipts, room or Drive identifiers, and custody records.</li>
-              <li>Separate Air-Conditioning, Climate Resilience &amp; Growth, and Climate Impact Lookup work, which are not Atlas modules.</li>
+              <li>Work from separate projects that has not been admitted as Climate Atlas material.</li>
               <li>Emergency-use claims, private demos, or papers without publication authorization.</li>
             </ul>
           </section>
