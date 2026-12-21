@@ -1,22 +1,28 @@
-desktop response 200: http://127.0.0.1:4173/data/source-manifest.json
-desktop response 200: http://127.0.0.1:4173/data/reference/natural-earth-land.geojson
-desktop response 200: http://127.0.0.1:4173/data/images/chlorophyll-proxy.png
-desktop response 200: http://127.0.0.1:4173/data/images/natural-types.png
-desktop response 200: http://127.0.0.1:4173/data/images/ndvi.png
-desktop response 200: http://127.0.0.1:4173/data/images/agriculture.png
-desktop response 200: http://127.0.0.1:4173/data/images/wetlands.png
-desktop response 200: http://127.0.0.1:4173/data/images/wetland-context.png
-desktop console warning: [.WebGL-0x2d5400169c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-desktop response 200: http://127.0.0.1:4173/data/images/mangroves.png
-desktop console warning: [.WebGL-0x2d5400169c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-desktop console warning: [.WebGL-0x2d5400169c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-desktop console warning: [.WebGL-0x2d5400169c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
-mobile response 200: http://127.0.0.1:4173/data/source-manifest.json
-mobile response 200: http://127.0.0.1:4173/data/reference/natural-earth-land.geojson
-mobile response 200: http://127.0.0.1:4173/data/images/chlorophyll-proxy.png
-mobile response 200: http://127.0.0.1:4173/data/images/natural-types.png
-mobile response 200: http://127.0.0.1:4173/data/images/ndvi.png
-mobile response 200: http://127.0.0.1:4173/data/images/agriculture.png
-mobile response 200: http://127.0.0.1:4173/data/images/wetlands.png
-mobile response 200: http://127.0.0.1:4173/data/images/wetland-context.png
-mobile response 200: http://127.0.0.1:4173/data/images/mangroves.png
+desktop response 200: http://127.0.0.1:3002/climate-atlas/data/source-manifest.json
+desktop response 200: http://127.0.0.1:3002/climate-atlas/data/artifacts-public.json
+desktop response 200: http://127.0.0.1:3002/climate-atlas/data/reference/natural-earth-land.geojson
+desktop response 200: http://127.0.0.1:3002/climate-atlas/data/images/chlorophyll-proxy.png
+desktop response 200: http://127.0.0.1:3002/climate-atlas/data/images/ndvi.png
+desktop response 200: http://127.0.0.1:3002/climate-atlas/data/images/natural-types.png
+desktop response 200: http://127.0.0.1:3002/climate-atlas/data/images/mangroves.png
+desktop response 200: http://127.0.0.1:3002/climate-atlas/data/images/agriculture.png
+desktop response 200: http://127.0.0.1:3002/climate-atlas/data/images/wetlands.png
+desktop response 200: http://127.0.0.1:3002/climate-atlas/data/images/wetland-context.png
+desktop worker: http://127.0.0.1:3002/climate-atlas/assets/maplibre-gl-worker-5lTrTa-q.js
+desktop response 200: http://127.0.0.1:3002/climate-atlas/assets/maplibre-gl-worker-5lTrTa-q.js
+desktop response 200: http://127.0.0.1:3002/climate-atlas/data/restoration-projects.geojson
+desktop response 200: http://127.0.0.1:3002/climate-atlas/data/seagrass-observations.geojson
+mobile response 200: http://127.0.0.1:3002/climate-atlas/data/source-manifest.json
+mobile response 200: http://127.0.0.1:3002/climate-atlas/data/artifacts-public.json
+mobile response 200: http://127.0.0.1:3002/climate-atlas/data/reference/natural-earth-land.geojson
+mobile response 200: http://127.0.0.1:3002/climate-atlas/data/images/chlorophyll-proxy.png
+mobile response 200: http://127.0.0.1:3002/climate-atlas/data/images/natural-types.png
+mobile response 200: http://127.0.0.1:3002/climate-atlas/data/images/ndvi.png
+mobile response 200: http://127.0.0.1:3002/climate-atlas/data/images/wetlands.png
+mobile response 200: http://127.0.0.1:3002/climate-atlas/data/images/mangroves.png
+mobile response 200: http://127.0.0.1:3002/climate-atlas/data/images/wetland-context.png
+mobile response 200: http://127.0.0.1:3002/climate-atlas/data/images/agriculture.png
+mobile worker: http://127.0.0.1:3002/climate-atlas/assets/maplibre-gl-worker-5lTrTa-q.js
+mobile response 200: http://127.0.0.1:3002/climate-atlas/assets/maplibre-gl-worker-5lTrTa-q.js
+mobile response 200: http://127.0.0.1:3002/climate-atlas/data/seagrass-observations.geojson
+mobile response 200: http://127.0.0.1:3002/climate-atlas/data/restoration-projects.geojson

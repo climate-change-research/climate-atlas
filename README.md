@@ -1,8 +1,7 @@
 # Climate Atlas
 
-Public, static deployment of the Climate Atlas: scientifically explicit maps
-of Earth's greenery, oceans, ice, temperature, and environmental change through
-time.
+Public, static deployment of the Climate Atlas: one released scientific map
+plus a browseable, status-explicit library of the wider evidenced project.
 
 The first module, **Earth's greenery**, is a low-resolution multi-source
 reference snapshot. It is not a live or perfectly synchronized image. Every
@@ -17,6 +16,22 @@ details expose supports/does-not-support statements, method, version, citation,
 rights, processing records, and exact public-artifact checksums. The approved
 scientific snapshot and its aggregate checksum are unchanged.
 
+The public entry screen clearly marks the atlas as under construction and a
+work in progress. **Earth's Greenery** is the only live mapped module, and its
+scientific layers remain fixed reference snapshots rather than live feeds.
+The research library describes evidenced work across oceans, coasts and sea
+level, temperature and atmosphere, global indicators, physical-system
+history, carbon, rainfall and water, fire, ice, land change, time, impacts and
+adaptation, mitigation, climate projects, country context, and economics.
+Every topic states what exists and what is not published. Research and roadmap
+entries contain no fictional measurements, synthetic placeholder values, or
+implied public layers. Fire provides no detection, alert, or emergency service.
+
+The public build bundles MapLibre's worker as a hashed same-origin asset and
+does not report the map ready until visible sources have loaded. The exact
+project-base browser check verifies both real GeoJSON point sources and
+representative project and seagrass inspection.
+
 Expected GitHub Pages URL:
 https://climate-change-research.github.io/climate-atlas/
 
@@ -28,10 +43,10 @@ notices, and hosting workflows. It does not contain application source, tests,
 private research history, raw scientific source archives, private custody
 locators, credentials, or source maps.
 
-- [`climate-change-research/Research`](https://github.com/climate-change-research/Research)
-  is the private scientific backbone and complete source-data custodian.
-- [`climate-change-research/Climate-Atlas-Development`](https://github.com/climate-change-research/Climate-Atlas-Development)
-  is the private application-development and deterministic-build repository.
+- the private Research repository is the scientific backbone and complete
+  source-data custodian;
+- the private Climate Atlas Development repository is the application source
+  and deterministic-build authority; and
 - this repository is only the checksum-locked public projection.
 
 See [PUBLICATION.json](PUBLICATION.json),

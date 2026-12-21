@@ -5,7 +5,7 @@
   "research_commit": "a364c940496bca278a6518a66e15f4c9bdd5ff77",
   "research_snapshot": "global-greenery-stage1-2026-08-22-v1",
   "development_repository": "climate-change-research/Climate-Atlas-Development",
-  "development_commit": "3e41e1d2411d72a9ad6b57f819ca4f2bbf646ec3",
+  "development_commit": "d1506d8f45766ebaf9de2a8071f25d4a7903fdd6",
   "public_repository": "climate-change-research/climate-atlas",
   "runtime_requires_credentials": false,
   "runtime_requires_scientific_publishers": false
