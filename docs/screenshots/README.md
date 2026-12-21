@@ -1,18 +1,22 @@
-# Stage 1 visual QA
+# Browser QA screenshots
 
-These screenshots were captured by the passing Development quality workflow
-for development main commit
-`e66ca671c446ef1c2b1f353c7475f0a9db06cff3`. The same workflow built and
-checksum-locked the browser-facing `site/` bytes in this repository.
+These screenshots were produced from the exact generated deployment package
+at `http://127.0.0.1:3002/climate-atlas/`, preserving the same project-base URL
+shape used by GitHub Pages. A true static server was used so missing files
+returned 404 instead of a development-server fallback.
 
-- `desktop.jpg`: 1440 × 1000 desktop viewport
-- `mobile.jpg`: 390 × 844 mobile viewport
-- `webgl2-required.jpg`: 1440 × 1000 forced-no-WebGL2 compatibility view
-- `browser-diagnostics.txt`: captured HTTP and browser diagnostic record
+- `desktop.jpg` — 1440 × 1000 whole-Atlas entry and Greenery map viewport.
+- `mobile.jpg` — 390 × 844 responsive whole-Atlas entry.
+- `webgl2-required.jpg` — deterministic unsupported-device path.
+- `browser-diagnostics.txt` — HTTP 200 evidence for the hashed MapLibre worker,
+  both point GeoJSON sources, and the remaining candidate data requests.
 
-The compatibility capture overrides the browser's WebGL2 context request,
-then verifies the exact requirement heading and recovery guidance, the absence
-of the interactive map shell, and the absence of console or page errors.
+The browser run also selected the Great Green Wall initiative and a real
+seagrass observation, exercised keyboard layer toggling and evidence
+guardrails, and recorded no request, console, or page failures. Screenshots are
+review evidence, not scientific source material and not a substitute for the
+checksum-locked files listed in the release manifests. Physical-device and
+dedicated screen-reader review remain release checks.
 
 The screenshots are pull-request evidence and are not part of the deployed
 `site/` inventory.
