@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Climate Atlas research notebook: a work-in-progress index of verified scope, preliminary experiments, planned research, withheld material, official sources, unknowns, and next questions."
+    />
+    <meta name="theme-color" content="#081a1c" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201%201%22%3E%3Crect%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f3d780%22%2F%3E%3C%2Fsvg%3E"
+    />
+    <title>Climate Atlas research notebook — work in progress</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: #eff7f2;
+        background: #071714;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        min-width: 0;
+        margin: 0;
+        overflow-wrap: anywhere;
+        line-height: 1.62;
+        background:
+          radial-gradient(circle at 8% 0%, rgba(104, 220, 164, 0.14), transparent 24rem),
+          linear-gradient(180deg, #091c18 0, #071411 52rem);
+      }
+      a {
+        color: #9cf0c1;
+        text-decoration-thickness: 0.08em;
+        text-underline-offset: 0.18em;
+      }
+      a:hover {
+        color: #d2ffe5;
+      }
+      a:focus-visible,
+      [tabindex="-1"]:focus-visible {
+        outline: 3px solid #f0df70;
+        outline-offset: 4px;
+        border-radius: 0.2rem;
+      }
+      .skip-link {
+        position: fixed;
+        z-index: 20;
+        top: 0.75rem;
+        left: 0.75rem;
+        padding: 0.7rem 1rem;
+        color: #071411;
+        background: #f0df70;
+        border-radius: 0.4rem;
+        transform: translateY(-180%);
+      }
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+      main {
+        width: min(78rem, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 1rem 0 5rem;
+      }
+      .notice,
+      .status-key,
+      .topic-index,
+      .topic,
+      .boundary-note {
+        border: 1px solid rgba(174, 213, 195, 0.2);
+        background: rgba(10, 35, 30, 0.9);
+        box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.14);
+      }
+      .notice {
+        margin-bottom: 2rem;
+        padding: 0.9rem 1rem;
+        color: #f4e9bd;
+        border-color: rgba(240, 223, 112, 0.4);
+        border-radius: 0.65rem;
+        background: rgba(73, 58, 20, 0.44);
+      }
+      .notice strong {
+        display: block;
+        margin-bottom: 0.2rem;
+        color: #fff3b4;
+        font-size: 0.76rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .eyebrow {
+        margin: 0 0 0.35rem;
+        color: #7ee0ac;
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 500;
+        letter-spacing: -0.035em;
+      }
+      h1 {
+        max-width: 14ch;
+        margin: 0;
+        font-size: clamp(2.8rem, 9vw, 6.8rem);
+        line-height: 0.94;
+      }
+      h2 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3.35rem);
+        line-height: 1.02;
+        scroll-margin-top: 1rem;
+      }
+      h3 {
+        margin: 0;
+        font-size: clamp(1.08rem, 2vw, 1.32rem);
+        line-height: 1.25;
+        scroll-margin-top: 1rem;
+      }
+      .deck {
+        max-width: 58rem;
+        margin: 1.1rem 0 0;
+        color: #c4d6ce;
+        font-size: clamp(1rem, 2vw, 1.18rem);
+      }
+      .top-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        margin: 1.35rem 0 2rem;
+      }
+      .button-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0.65rem 0.9rem;
+        color: #071714;
+        font-weight: 800;
+        text-decoration: none;
+        border-radius: 0.45rem;
+        background: #8be5b3;
+      }
+      .button-link.secondary {
+        color: #d9f6e6;
+        border: 1px solid rgba(156, 240, 193, 0.5);
+        background: transparent;
+      }
+      .status-key,
+      .topic-index,
+      .boundary-note {
+        margin: 1rem 0;
+        padding: clamp(1rem, 3vw, 1.5rem);
+        border-radius: 0.75rem;
+      }
+      .status-key h2,
+      .topic-index h2,
+      .boundary-note h2 {
+        font-family: inherit;
+        font-size: 1.3rem;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+      .status-definitions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+        margin: 1rem 0 0;
+      }
+      .status-definitions div {
+        min-width: 0;
+        padding: 0.85rem;
+        border: 1px solid rgba(174, 213, 195, 0.16);
+        border-radius: 0.55rem;
+        background: rgba(255, 255, 255, 0.025);
+      }
+      .status-definitions dt {
+        font-weight: 850;
+      }
+      .status-definitions dd {
+        margin: 0.3rem 0 0;
+        color: #bdd0c7;
+      }
+      .topic-index ul {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem 1rem;
+        margin: 1rem 0 0;
+        padding-left: 1.2rem;
+      }
+      .link-note {
+        margin-bottom: 0;
+        color: #bed1c8;
+        font-size: 0.92rem;
+      }
+      .topic {
+        margin-top: 1.2rem;
+        padding: clamp(1rem, 3vw, 1.8rem);
+        border-radius: 0.85rem;
+      }
+      .topic-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 1rem;
+        align-items: start;
+        margin-bottom: 1rem;
+      }
+      .topic-header p {
+        max-width: 56rem;
+        margin: 0.65rem 0 0;
+        color: #bed1c8;
+      }
+      .back-to-index {
+        white-space: nowrap;
+      }
+      .work-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+      .work-card {
+        min-width: 0;
+        padding: 1rem;
+        border: 1px solid rgba(174, 213, 195, 0.17);
+        border-radius: 0.65rem;
+        background: rgba(255, 255, 255, 0.025);
+      }
+      .work-card:target {
+        border-color: #f0df70;
+        box-shadow: 0 0 0 3px rgba(240, 223, 112, 0.18);
+      }
+      .work-card h3 {
+        margin-top: 0.55rem;
+      }
+      .notebook-status {
+        display: inline-block;
+        padding: 0.28rem 0.52rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 850;
+        letter-spacing: 0.03em;
+      }
+      [data-status="verified"] .notebook-status {
+        color: #071611;
+        background: #8ee7b7;
+      }
+      [data-status="preliminary"] .notebook-status {
+        color: #fff0c1;
+        background: #684f16;
+      }
+      [data-status="planned"] .notebook-status {
+        color: #d6eaff;
+        background: #294e6c;
+      }
+      [data-status="withheld"] .notebook-status {
+        color: #ffe0ec;
+        background: #713d58;
+      }
+      .work-facts {
+        margin: 0.8rem 0 0;
+      }
+      .work-facts dt {
+        margin-top: 0.65rem;
+        color: #eaf8f0;
+        font-weight: 850;
+      }
+      .work-facts dd {
+        margin: 0.15rem 0 0;
+        color: #bfd1c9;
+      }
+      .source-context {
+        margin: 1rem 0 0;
+        padding-top: 0.85rem;
+        border-top: 1px solid rgba(174, 213, 195, 0.15);
+      }
+      .source-context strong {
+        display: block;
+        margin-bottom: 0.35rem;
+      }
+      .source-context ul {
+        margin: 0;
+        padding-left: 1.15rem;
+      }
+      .source-context li + li {
+        margin-top: 0.35rem;
+      }
+      .source-context small {
+        display: block;
+        color: #aec3ba;
+      }
+      .question {
+        margin: 1rem 0 0;
+        padding: 0.85rem;
+        color: #e9f7ef;
+        border-left: 3px solid #79dca6;
+        background: rgba(78, 158, 112, 0.09);
+      }
+      .boundary-note ul {
+        margin-bottom: 0;
+      }
+      footer {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        color: #aec3ba;
+        border-top: 1px solid rgba(174, 213, 195, 0.2);
+      }
+      @media (max-width: 760px) {
+        .status-definitions,
+        .work-grid,
+        .topic-index ul {
+          grid-template-columns: 1fr;
+        }
+        .topic-header {
+          grid-template-columns: 1fr;
+        }
+        .back-to-index {
+          white-space: normal;
+        }
+      }
+      @media (max-width: 420px) {
+        main {
+          width: min(100% - 1rem, 78rem);
+        }
+        .topic,
+        .status-key,
+        .topic-index,
+        .boundary-note {
+          padding: 0.9rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to research notebook</a>
+    <main id="main-content" tabindex="-1">
+      <aside class="notice" role="note" aria-label="Work in progress">
+        <strong>Under construction · work in progress</strong>
+        Climate Atlas includes one released mapped module and this indexed record of work still in progress. Notebook entries are not live layers, forecasts, alerts, or decision advice.
+      </aside>
+
+      <header>
+        <p class="eyebrow">Climate Atlas · public research record</p>
+        <h1>Research notebook — work in progress</h1>
+        <p class="deck">
+          Each item states what exists, what remains unknown, and what the public can read now. Status describes the named work—not whether a map layer has been released. A candidate source link does not mean Climate Atlas acquired, analyzed, endorsed, or published that dataset.
+        </p>
+        <div class="top-actions">
+          <a class="button-link" href="#topic-index">Browse topics</a>
+          <a class="button-link secondary" href="./">Return to the Climate Atlas</a>
+        </div>
+      </header>
+
+      <section class="status-key" aria-labelledby="status-key-title">
+        <h2 id="status-key-title">How notebook status works</h2>
+        <dl class="status-definitions">
+          <div>
+            <dt>Verified</dt>
+            <dd>A named identity, method behavior, program state, or official-source citation was checked within the scope printed on its card. This does not mean a public layer or complete scientific result exists.</dd>
+          </div>
+          <div>
+            <dt>Preliminary or unverified</dt>
+            <dd>An experiment, draft output, prototype, or method exists, while scientific validation, independent review, accessibility, rights review, or release gates remain incomplete.</dd>
+          </div>
+          <div>
+            <dt>Planned</dt>
+            <dd>A research question, source route, or method plan exists, but there is no usable output or admitted Atlas dataset.</dd>
+          </div>
+          <div>
+            <dt>Withheld for privacy or redistribution</dt>
+            <dd>Underlying work exists, but only a non-sensitive description and official public context can cross the public boundary.</dd>
+          </div>
+        </dl>
+        <p class="link-note">
+          Official links were last checked 21 December 2026. They are reference routes, not copied source material. Link availability does not establish Atlas admission, validation, endorsement, or permission to redistribute provider data.
+        </p>
+      </section>
+
+      <nav class="topic-index" id="topic-index" aria-labelledby="topic-index-title">
+        <h2 id="topic-index-title">Topic index</h2>
+        <ul>
+          <li><a href="#topic-greenery">Earth’s Greenery and historical vegetation</a></li>
+          <li><a href="#topic-fire">Fire and wildfire</a></li>
+          <li><a href="#topic-ice">Ice and cryosphere</a></li>
+          <li><a href="#topic-change-land">Change through time, heat, vegetation and land</a></li>
+          <li><a href="#topic-temperature-assessments">Temperature, assessments and global indicators</a></li>
+          <li><a href="#topic-oceans-coasts">Oceans and coasts</a></li>
+          <li><a href="#topic-rainfall-water">Rainfall and water</a></li>
+          <li><a href="#topic-climate-projects">Climate projects and infrastructure</a></li>
+          <li><a href="#topic-countries">Countries and territories</a></li>
+          <li><a href="#topic-economics">Economics and prosperity</a></li>
+          <li><a href="#topic-visitor-states">Visitor states and text-first reading</a></li>
+          <li><a href="#topic-public-boundary">Intentionally unrepublished material</a></li>
+        </ul>
+      </nav>
+
+      <section class="topic" aria-labelledby="topic-greenery">
+        <div class="topic-header">
+          <div>
+            <p class="eyebrow">Topic 01</p>
+            <h2 id="topic-greenery" tabindex="-1">Earth’s Greenery and historical vegetation</h2>
+            <p>The released July 2026 Greenery map remains unchanged. These entries describe reading, display, catalog, and cross-sensor experiments around that fixed evidence.</p>
+          </div>
+          <a class="back-to-index" href="#topic-index">Back to topic index</a>
+        </div>
+        <div class="work-grid">
+          <article class="work-card" id="greenery-reading-dates" data-status="preliminary">
+            <span class="notebook-status">Preliminary or unverified</span>
+            <h3>NDVI reading and date experiments</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A detached text-and-image prototype and a separate presentation experiment that kept observation, source-record, catalog, retrieval, review, and Atlas-publication dates distinct.</dd>
+              <dt>What remains unknown</dt><dd>Complete accessible equivalence, current-build wording, independent review, browser and physical-device behavior, and release packaging were not established.</dd>
+              <dt>Public form</dt><dd>The date-separation principle and the experiment’s limits are described here. The prototype itself is not published.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="greenery-transparency" data-status="preliminary">
+            <span class="notebook-status">Preliminary or unverified</span>
+            <h3>NDVI transparency investigation</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A preserved display review found that transparent pixels can represent Fill or no displayed value, or low and nonpositive display bins that the source rendering also leaves transparent.</dd>
+              <dt>What remains unknown</dt><dd>The displayed image alone cannot identify the reason for a particular transparent pixel, its native value, or its quality flags.</dd>
+              <dt>Public form</dt><dd>Transparency must not be interpreted as zero vegetation, absence, vegetation loss, or a quality rank.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="greenery-class-sidecar" data-status="withheld">
+            <span class="notebook-status">Withheld for privacy or redistribution</span>
+            <h3>Separate display-class sidecar experiment</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A private experiment tested whether a separate class image could distinguish display classes while preserving the published NDVI image.</dd>
+              <dt>What remains unknown</dt><dd>Scientific approval, reuse and notice review, provenance, accessibility, browser and device testing, and public packaging remain open.</dd>
+              <dt>Public form</dt><dd>Only the purpose and unresolved gates are public. The sidecar, source inputs, derived material, images, counts, and internal review remain withheld.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="greenery-catalog-discovery" data-status="preliminary">
+            <span class="notebook-status">Preliminary or unverified</span>
+            <h3>Metadata-only MOD13A3 catalog discovery</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A bounded catalog check examined a monthly MOD13A3.061 route and kept an unavailable month unfilled instead of silently substituting the next month.</dd>
+              <dt>What remains unknown</dt><dd>No native pixel readings, quality flags, immutable granule package, checksums, local result, historical trend, or scientific interpretation was validated.</dd>
+              <dt>Public form</dt><dd>The no-substitution rule and metadata-only scope are public; location-level working notes are not.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="greenery-modis-viirs-bridge" data-status="planned">
+            <span class="notebook-status">Planned</span>
+            <h3>MODIS and VIIRS vegetation bridge</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>Candidate NASA and NOAA source routes for monthly vegetation products and questions about cross-sensor continuity.</dd>
+              <dt>What remains unknown</dt><dd>Acquisition, quality filtering, overlap, continuity, comparability, trend validation, and a defensible transition method.</dd>
+              <dt>Public form</dt><dd>The source families and research questions are indexed. No joined series, trend, or historical layer exists.</dd>
+            </dl>
+          </article>
+        </div>
+        <div class="source-context">
+          <strong>Official source context</strong>
+          <ul>
+            <li><a href="https://doi.org/10.5067/MODIS/MOD13A3.061">MODIS/Terra Vegetation Indices Monthly L3 Global 1km SIN Grid V061 (MOD13A3.061) — DOI record</a><small>Canonical record; automated access may be blocked. Reference only, not included in Climate Atlas.</small></li>
+            <li><a href="https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=MOD13A3&amp;version=061&amp;page_size=5">MOD13A3.061 — exact NASA CMR product record</a><small>Official automation-friendly fallback; reference only.</small></li>
+            <li><a href="https://search.earthdata.nasa.gov/search/granules?p=C2327962326-LPCLOUD">MOD13A3.061 — NASA Earthdata Search</a><small>Official discovery fallback for the precise product identity; no Atlas acquisition is implied.</small></li>
+            <li><a href="https://gibs.earthdata.nasa.gov/colormaps/v1.3/MODIS_L3_NDVI.xml">NASA GIBS MODIS NDVI colour map</a><small>Official display context for the current fixed image.</small></li>
+            <li><a href="https://nasa-gibs.github.io/gibs-api-docs/#data-use-guidance-and-acknowledgements">NASA GIBS data-use and acknowledgment guidance</a><small>Official presentation and acknowledgment context.</small></li>
+            <li><a href="https://www.ncei.noaa.gov/products/climate-data-records/normalized-difference-vegetation-index">NOAA AVHRR–VIIRS NDVI Climate Data Record</a><small>Candidate context only; not included in Climate Atlas.</small></li>
+          </ul>
+        </div>
+        <p class="question"><strong>Next question:</strong> Can Fill and transparent low-value bins be explained without publishing a new sidecar, and how would a MODIS/VIIRS overlap be validated?</p>
+      </section>
+
+      <section class="topic" aria-labelledby="topic-fire">
+        <div class="topic-header">
+          <div><p class="eyebrow">Topic 02</p><h2 id="topic-fire" tabindex="-1">Fire and wildfire</h2><p>Active detections and burned area answer different questions. Neither is a confirmed perimeter, emergency feed, or safety service.</p></div>
+          <a class="back-to-index" href="#topic-index">Back to topic index</a>
+        </div>
+        <div class="work-grid">
+          <article class="work-card" id="fire-bounded-review" data-status="verified">
+            <span class="notebook-status">Verified</span>
+            <h3>Bounded Fire artifact review</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A bounded review of accessible Atlas materials found no standalone public-ready Fire implementation, admitted dataset, source manifest, interactive map, or quality-assurance package.</dd>
+              <dt>What remains unknown</dt><dd>The conclusion is limited to the material that was accessible for the review; it is not a claim about every possible or unavailable store.</dd>
+              <dt>Public form</dt><dd>The checked scope and absence are stated so visitors do not infer a hidden or nearly finished Fire layer.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="fire-firms-review" data-status="planned">
+            <span class="notebook-status">Planned</span>
+            <h3>FIRMS active-fire and hotspot review</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>NASA FIRMS and VIIRS active-fire or hotspot detections are identified as a potential first-party source family.</dd>
+              <dt>What remains unknown</dt><dd>No product has been acquired, mapped, transformed, checked, or admitted. Version, dates, confidence, false positives, completeness, attribution, and validation remain open.</dd>
+              <dt>Public form</dt><dd>The candidate source and its limits are linked. A thermal anomaly is not automatically a confirmed fire or perimeter.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="fire-burned-area-review" data-status="planned">
+            <span class="notebook-status">Planned</span>
+            <h3>MCD64A1 burned-area review</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>MODIS MCD64A1 Version 061 is identified as a monthly burned-area source family that is scientifically different from active-fire detection.</dd>
+              <dt>What remains unknown</dt><dd>No source bytes, subset, uncertainty method, transformation, chart, map, or Atlas validation exists.</dd>
+              <dt>Public form</dt><dd>The precise candidate identity and distinction are public. No burned-area result is presented.</dd>
+            </dl>
+          </article>
+        </div>
+        <aside class="boundary-note" aria-label="Fire emergency-use boundary">
+          <h2>Emergency-use boundary</h2>
+          <p>This notebook is not an emergency service and must not be used for alerts, evacuation, firefighting, or local safety decisions.</p>
+        </aside>
+        <div class="source-context">
+          <strong>Official candidate-source context</strong>
+          <ul>
+            <li><a href="https://firms.modaps.eosdis.nasa.gov/content/active_fire/">NASA FIRMS active-fire data</a><small>Candidate reference only; no Atlas feed or layer exists.</small></li>
+            <li><a href="https://firms.modaps.eosdis.nasa.gov/content/descriptions/FIRMS_VIIRS_Firehotspots.html">NASA FIRMS VIIRS fire and hotspot limitations</a><small>Official interpretation context; not an Atlas safety service.</small></li>
+            <li><a href="https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=MCD64A1&amp;version=061&amp;page_size=5">MODIS/Terra+Aqua Direct Broadcast Burned Area Monthly L3 Global 500m SIN Grid V061 (MCD64A1.061) — NASA CMR record</a><small>Candidate reference only; no provider bytes are republished.</small></li>
+          </ul>
+        </div>
+        <p class="question"><strong>Next question:</strong> Which question comes first—active detection, burned area, emissions, impacts, or a historical record—and what language prevents emergency misuse?</p>
+      </section>
+
+      <section class="topic" aria-labelledby="topic-ice">
+        <div class="topic-header">
+          <div><p class="eyebrow">Topic 03</p><h2 id="topic-ice" tabindex="-1">Ice and cryosphere</h2><p>Source identity, no-substitution behavior, historical comparison, and partial assessment work are documented without presenting an ice dataset or result.</p></div>
+          <a class="back-to-index" href="#topic-index">Back to topic index</a>
+        </div>
+        <div class="work-grid">
+          <article class="work-card" id="ice-sea-ice-index-route" data-status="verified">
+            <span class="notebook-status">Verified</span>
+            <h3>NSIDC Sea Ice Index v4 identity and route</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>The Sea Ice Index, Version 4 identity and its northern and southern, daily and monthly route structure were checked.</dd>
+              <dt>What remains unknown</dt><dd>No provider series was acquired. Retrieval vintage, checksums, normalization, uncertainty, transformation, reuse decision, and Atlas validation remain open.</dd>
+              <dt>Public form</dt><dd>The official version page is linked. Climate Atlas has not copied or analyzed the data.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="ice-g02202-method" data-status="preliminary">
+            <span class="notebook-status">Preliminary or unverified</span>
+            <h3>G02202 Version 6 no-download method experiment</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A bounded method experiment scoped monthly source material and masks for both hemispheres. It keeps concentration, area, extent, provider masks, interpolation, and within-month variability distinct.</dd>
+              <dt>What remains unknown</dt><dd>No data were acquired and no result was produced. The appropriate completeness rule for an annual extreme, exact checksums, masks, quality information, uncertainty, transformation, rights review, and validation remain open.</dd>
+              <dt>Public form</dt><dd>The method questions are described without a value, chart, map, or provider-derived slice.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="ice-fail-closed" data-status="withheld">
+            <span class="notebook-status">Withheld for privacy or redistribution</span>
+            <h3>Fail-closed “no estimate” control</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A private browser control tested whether unavailable scientific evidence remains unavailable instead of receiving a substitute value.</dd>
+              <dt>What remains unknown</dt><dd>No scientific raster or value was admitted, and the private fixture does not establish scientific validity or release readiness.</dd>
+              <dt>Public form</dt><dd>Only the method lesson is public: unavailable evidence stays unavailable. Fixture bytes, screenshots, controls, and internal test material remain withheld.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="ice-hadisst-design" data-status="withheld">
+            <span class="notebook-status">Withheld for privacy or redistribution</span>
+            <h3>HadISST historical-comparison design</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A preliminary design considered reconstructed monthly sea-ice comparisons and overlap checks without silently splicing a reconstruction to satellite products.</dd>
+              <dt>What remains unknown</dt><dd>No provider object, mask, transform, result, or cleared public derivative exists. HadISST1 and HadISST.2 are not interchangeable.</dd>
+              <dt>Public form</dt><dd>The reconstruction-versus-satellite distinction and open question are public; provider material and derived slices remain withheld.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="ice-assessment-index" data-status="preliminary">
+            <span class="notebook-status">Preliminary or unverified</span>
+            <h3>Partial cryosphere assessment index</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>Bounded assessment research contains some Arctic sea-ice anchors and indicator notes.</dd>
+              <dt>What remains unknown</dt><dd>Glaciers, ice sheets, snow, and permafrost remain separate gaps; comparable units, source vintage, human review, and release approval are incomplete.</dd>
+              <dt>Public form</dt><dd>The partial coverage is disclosed. It is not a complete cryosphere module or provider-native series.</dd>
+            </dl>
+          </article>
+        </div>
+        <div class="source-context">
+          <strong>Official source context</strong>
+          <ul>
+            <li><a href="https://nsidc.org/data/g02135/versions/4">NSIDC Sea Ice Index, Version 4</a><small>Official dataset record; not copied or analyzed by Climate Atlas.</small></li>
+            <li><a href="https://nsidc.org/data/g02202/versions/6">NOAA/NSIDC Sea Ice Concentration Climate Data Record, Version 6</a><small>Official candidate record; no Atlas result exists.</small></li>
+            <li><a href="https://www.metoffice.gov.uk/hadobs/hadisst/">Met Office HadISST</a><small>Historical-comparison context only; not included in Climate Atlas.</small></li>
+          </ul>
+        </div>
+        <p class="question"><strong>Next question:</strong> Which quantity is shown, how are hemispheres and evidence eras separated, what completeness rule governs extrema, and what uncertainty is supported?</p>
+      </section>
+
+      <section class="topic" aria-labelledby="topic-change-land">
+        <div class="topic-header">
+          <div><p class="eyebrow">Topic 04</p><h2 id="topic-change-land" tabindex="-1">Change through time, heat, vegetation and land</h2><p>Future time-based work must retain evidence era, month selection, uncertainty, and typed no-estimate states instead of silently joining unlike records.</p></div>
+          <a class="back-to-index" href="#topic-index">Back to topic index</a>
+        </div>
+        <div class="work-grid">
+          <article class="work-card" id="change-annual-extrema" data-status="planned">
+            <span class="notebook-status">Planned</span>
+            <h3>Annual-extrema architecture</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A design for annual maximum and minimum composites for heat, sea ice, and vegetation, retaining the selected month, evidence era, uncertainty, and an explicit no-estimate state.</dd>
+              <dt>What remains unknown</dt><dd>Final sources, versions, grids, transitions, reconstruction skill, validation, rights review, and publication review.</dd>
+              <dt>Public form</dt><dd>The architecture is described. Neighboring cells may select different months, so a future annual-extrema layer would not be one simultaneous global view.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="change-20cr-method" data-status="preliminary">
+            <span class="notebook-status">Preliminary or unverified</span>
+            <h3>20CRv3 member-first heat method</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A method contract calculates each ensemble member’s warmest and coldest monthly mean before summarizing members, preserving month-selection probabilities and failing closed if a member or month is missing.</dd>
+              <dt>What remains unknown</dt><dd>Only synthetic inputs were used. Provider files, exact acquisition, decoding, regridding, uncertainty review, rights, and scientific release remain open.</dd>
+              <dt>Public form</dt><dd>The method question and fail-closed rule are public. No Atlas temperature value or map was produced.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="change-vegetation-hindcast" data-status="planned">
+            <span class="notebook-status">Planned</span>
+            <h3>Historical vegetation hindcast</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A proposed pre-satellite experiment using reproducible historical predictors, separated calibration and test periods, regional and biome reporting, uncertainty, and prespecified failure thresholds.</dd>
+              <dt>What remains unknown</dt><dd>No model, admitted inputs, validation result, public estimate, or demonstrated skill exists.</dd>
+              <dt>Public form</dt><dd>Any future output would be called a modelled hindcast, never a recovered observation; cells or periods that fail would stay unavailable.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="change-five-quantities" data-status="verified">
+            <span class="notebook-status">Verified</span>
+            <h3>Five-quantity interpretation boundary</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A checked method distinction among land-use extent, vegetation activity, carbon stock, net carbon or greenhouse-gas flux, and additional sequestration potential.</dd>
+              <dt>What remains unknown</dt><dd>No historical land-use package, pasture layer, carbon-balance product, gas or pool boundary, or validation has been admitted.</dd>
+              <dt>Public form</dt><dd>The interpretation boundary is public: greenness alone does not prove a carbon sink.</dd>
+            </dl>
+          </article>
+        </div>
+        <div class="source-context">
+          <strong>Official candidate context</strong>
+          <ul>
+            <li><a href="https://psl.noaa.gov/data/20thC_Rean/">NOAA 20th Century Reanalysis</a><small>Method candidate; no provider files or Atlas result are included.</small></li>
+            <li><a href="https://www.ncei.noaa.gov/products/climate-data-records/normalized-difference-vegetation-index">NOAA AVHRR–VIIRS NDVI Climate Data Record</a><small>Historical vegetation candidate context only.</small></li>
+            <li><a href="https://doi.org/10.5067/MODIS/MOD13A3.061">NASA MOD13A3.061</a><small>Canonical reference; automated access may be blocked and the product is not included in the Atlas.</small></li>
+            <li><a href="https://luh.umd.edu/">Land-Use Harmonization 2</a><small>Candidate land-use context only; no Atlas package exists.</small></li>
+          </ul>
+        </div>
+        <p class="question"><strong>Next question:</strong> How can evidence eras, sensor transitions, month-of-extreme, uncertainty, and no-estimate states remain visible without implying one homogeneous century-long system?</p>
+      </section>
+
+      <section class="topic" aria-labelledby="topic-temperature-assessments">
+        <div class="topic-header">
+          <div><p class="eyebrow">Topic 05</p><h2 id="topic-temperature-assessments" tabindex="-1">Temperature, assessments and global indicators</h2><p>Bounded observational and assessment research is indexed here without reproducing provider tables, figures, private extracts, or an Atlas-produced series. The main library keeps impacts, adaptation, and mitigation as separate assessment-history topics; this notebook adds no derived values for them.</p></div>
+          <a class="back-to-index" href="#topic-index">Back to topic index</a>
+        </div>
+        <div class="work-grid">
+          <article class="work-card" id="temperature-observation-context" data-status="verified">
+            <span class="notebook-status">Verified</span>
+            <h3>GISTEMP and HadCRUT observation-context audit</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>Versioned NASA GISTEMP and HadCRUT5 observation-context work and a reproducible trend-context experiment.</dd>
+              <dt>What remains unknown</dt><dd>The internal tables and graphics are not a public Atlas package. Any public derived values require separate packaging and review.</dd>
+              <dt>Public form</dt><dd>The checked scope and official providers are named. This is not a score of forecast skill or a released temperature layer.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="temperature-ipcc-history" data-status="verified">
+            <span class="notebook-status">Verified</span>
+            <h3>Bounded IPCC assessment-history catalog</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A bounded catalog spans 39 major report components and special reports, 40 source-located temperature-projection records, carbon-budget vintages, and a sea-level assessment history.</dd>
+              <dt>What remains unknown</dt><dd>It is not a complete claim corpus or provider-native time series, and complete subject coverage has not passed publication review.</dd>
+              <dt>Public form</dt><dd>The catalog scope and comparison safeguards are described, with official report links rather than reproduced figures or tables.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="temperature-ipcc-qualitative" data-status="preliminary">
+            <span class="notebook-status">Preliminary or unverified</span>
+            <h3>Partial IPCC qualitative extraction</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>Source-located draft findings from bounded assessment units.</dd>
+              <dt>What remains unknown</dt><dd>The extraction is partial and lacks independent human release verification, corrections, completeness checks, and a public rights review.</dd>
+              <dt>Public form</dt><dd>The existence and incomplete state are disclosed. Draft rows and long extracts are not published.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="temperature-wmo-current" data-status="verified">
+            <span class="notebook-status">Verified</span>
+            <h3>WMO current-indicator link index</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>Seventeen link-only records preserve the final report’s indicator structure, periods, baselines, uncertainty language, and source locations.</dd>
+              <dt>What remains unknown</dt><dd>Provider-native freezes, item-level public reuse review, Atlas admission, and independent release review remain open.</dd>
+              <dt>Public form</dt><dd>An attributed research index is described; these are not Atlas-produced measurements.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="temperature-wmo-history" data-status="preliminary">
+            <span class="notebook-status">Preliminary or unverified</span>
+            <h3>Partial WMO historical qualitative work</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A report inventory and source-located findings from partial source units across a historical reporting program.</dd>
+              <dt>What remains unknown</dt><dd>No edition is complete; human verification, corrections, translations, provider linkage, and a final audit remain open.</dd>
+              <dt>Public form</dt><dd>The partial-tranche status is visible, and factual context routes to official WMO pages.</dd>
+            </dl>
+          </article>
+        </div>
+        <div class="source-context">
+          <strong>Official references</strong>
+          <ul>
+            <li><a href="https://data.giss.nasa.gov/gistemp/">NASA GISS Surface Temperature Analysis</a><small>Observation context; no Atlas series is published.</small></li>
+            <li><a href="https://www.metoffice.gov.uk/hadobs/hadcrut5/">Met Office HadCRUT5</a><small>Observation context; no Atlas series is published.</small></li>
+            <li><a href="https://www.ipcc.ch/reports/">IPCC reports</a><small>Official report directory; figures and tables are not reproduced.</small></li>
+            <li><a href="https://wmo.int/publication-series/state-of-global-climate">WMO State of the Global Climate</a><small>Official report-series context; no Atlas measurement series is implied.</small></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="topic" aria-labelledby="topic-oceans-coasts">
+        <div class="topic-header">
+          <div><p class="eyebrow">Topic 06</p><h2 id="topic-oceans-coasts" tabindex="-1">Oceans and coasts</h2><p>Indicator and acquisition methods exist, while provider files, normalized series, trends, forecasts, and standalone maps do not.</p></div>
+          <a class="back-to-index" href="#topic-index">Back to topic index</a>
+        </div>
+        <div class="work-grid">
+          <article class="work-card" id="oceans-method-foundation" data-status="preliminary">
+            <span class="notebook-status">Preliminary or unverified</span>
+            <h3>Ocean indicator and method foundation</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A controlled foundation covers heat, temperature, sea level, carbon chemistry, oxygen, stratification, salinity, circulation, sea ice, surface flux, marine extremes, and ocean colour, with schemas and comparison rules.</dd>
+              <dt>What remains unknown</dt><dd>No provider series is frozen or normalized into an Atlas result; the foundation is not a completed ocean assessment.</dd>
+              <dt>Public form</dt><dd>The indicator families and safeguards are named without values or copied provider material.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="oceans-noaa-recipes" data-status="preliminary">
+            <span class="notebook-status">Preliminary or unverified</span>
+            <h3>NOAA ocean-heat and thermosteric recipes</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>Acquisition recipes distinguish ocean heat by depth and thermosteric components from total or local sea level.</dd>
+              <dt>What remains unknown</dt><dd>Exact bytes, checksums, rights snapshot, normalization, uncertainty, transformation, and Atlas admission remain open.</dd>
+              <dt>Public form</dt><dd>The distinctions and official NOAA route are public. No value series is published.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="oceans-provider-candidates" data-status="planned">
+            <span class="notebook-status">Planned</span>
+            <h3>Provider candidates not included in Climate Atlas</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>Named candidate families and bounded questions: NASA/JPL global mean sea level, Argo, GLODAPv3, RAPID, and ESA Ocean Colour Climate Change Initiative.</dd>
+              <dt>What remains unknown</dt><dd>Exact subsets, variables and quality controls, acknowledgment, rights review, checksums, transformations, uncertainty, and validation.</dd>
+              <dt>Public form</dt><dd>The exact providers and questions are indexed. None of these candidate datasets is included in Climate Atlas.</dd>
+            </dl>
+          </article>
+        </div>
+        <div class="source-context">
+          <strong>Official references and provider-home fallbacks</strong>
+          <ul>
+            <li><a href="https://www.ncei.noaa.gov/products/ocean-heat-salt-sea-level">NOAA Ocean Heat, Salt Content and Sea Level Anomalies</a><small>Canonical candidate page; automated access may be temporarily unavailable.</small></li>
+            <li><a href="https://www.ncei.noaa.gov/access/global-ocean-heat-content/index2.html">NOAA Global Ocean Heat and Salt Content data index</a><small>Official automation-friendly fallback; no Atlas series is published.</small></li>
+            <li><a href="https://podaac.jpl.nasa.gov/dataset/MERGED_TP_J1_OSTM_OST_GMSL_ASCII_V52">Global Mean Sea Level Trend from Integrated Multi-Mission Ocean Altimeters TOPEX/Poseidon, Jason-1, OSTM/Jason-2, Jason-3, and Sentinel-6 Version 5.2 — PO.DAAC record</a><small>Canonical record for MERGED_TP_J1_OSTM_OST_GMSL_ASCII_V52; automated access may be unavailable.</small></li>
+            <li><a href="https://cmr.earthdata.nasa.gov/virtual-directory/collections/C2902359309-POCLOUD">MERGED_TP_J1_OSTM_OST_GMSL_ASCII_V52 — NASA CMR collection record</a><small>Official automation-friendly fallback; reference only.</small></li>
+            <li><a href="https://search.earthdata.nasa.gov/search/granules?p=C2902359309-POCLOUD">MERGED_TP_J1_OSTM_OST_GMSL_ASCII_V52 — NASA Earthdata Search</a><small>Official discovery fallback; no Atlas acquisition is implied.</small></li>
+            <li><a href="https://www.argodatamgt.org/DataAccess.html">International Argo Program — data access</a><small>Candidate observing-program context only.</small></li>
+            <li><a href="https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv3/">GLODAPv3 — official NOAA data-system record</a><small>Candidate chemistry context only; not included in Climate Atlas.</small></li>
+            <li><a href="https://rapid.ac.uk/rapid-26degn-array">RAPID 26°N array</a><small>Current official candidate circulation context only.</small></li>
+            <li><a href="https://climate.esa.int/en/projects/ocean-colour/">ESA Ocean Colour Climate Change Initiative</a><small>Candidate ocean-colour context only.</small></li>
+            <li><a href="https://goosocean.org/what-we-do/framework/essential-ocean-variables/">Global Ocean Observing System Essential Ocean Variables</a><small>Method context, not an admitted Atlas dataset.</small></li>
+            <li><a href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/">IPCC AR6 WGI Chapter 9 — Ocean, Cryosphere and Sea Level Change</a><small>Assessment context; figures and tables are not reproduced.</small></li>
+          </ul>
+        </div>
+        <p class="question"><strong>Next question:</strong> Which provider series can be frozen with exact variables, coverage, quality controls, uncertainty, rights, and contributor acknowledgment?</p>
+      </section>
+
+      <section class="topic" aria-labelledby="topic-rainfall-water">
+        <div class="topic-header">
+          <div><p class="eyebrow">Topic 07</p><h2 id="topic-rainfall-water" tabindex="-1">Rainfall and water</h2><p>Source and method architecture is documented; no rainfall, streamflow, flood-risk, warning, or local-forecast layer exists.</p></div>
+          <a class="back-to-index" href="#topic-index">Back to topic index</a>
+        </div>
+        <div class="work-grid">
+          <article class="work-card" id="rainfall-source-method-review" data-status="planned">
+            <span class="notebook-status">Planned</span>
+            <h3>Rainfall and water source-method review</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A source and method architecture distinguishes station observations, gridded analysis or reanalysis, mapped waterways and drainage, operational warnings, impact reports, and forecasts.</dd>
+              <dt>What remains unknown</dt><dd>No rainfall or streamflow series, raster, event inventory, transformation, validation, or public package has been admitted.</dd>
+              <dt>Public form</dt><dd>The distinctions and admission questions are public. A rain gauge is not an address-scale measurement, a mapped river is not flood probability, and an impact report is not a forecast.</dd>
+            </dl>
+          </article>
+        </div>
+        <div class="source-context">
+          <strong>Official candidate context</strong>
+          <ul>
+            <li><a href="https://wmo.int/publication-series/state-of-global-water-resources">WMO State of Global Water Resources</a><small>Official report context; no Atlas warning or hydrology layer exists.</small></li>
+            <li><a href="https://www.ncei.noaa.gov/products/global-precipitation-climatology-project">NOAA Global Precipitation Climatology Project</a><small>Candidate product context only; not admitted to Climate Atlas.</small></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="topic" aria-labelledby="topic-climate-projects">
+        <div class="topic-header">
+          <div><p class="eyebrow">Topic 08</p><h2 id="topic-climate-projects" tabindex="-1">Climate projects and infrastructure</h2><p>A synthetic-first method is being explored without publishing real-looking project rows, geometries, costs, outcomes, rankings, or recommendations.</p></div>
+          <a class="back-to-index" href="#topic-index">Back to topic index</a>
+        </div>
+        <div class="work-grid">
+          <article class="work-card" id="projects-synthetic-first" data-status="preliminary">
+            <span class="notebook-status">Preliminary or unverified</span>
+            <h3>Synthetic-first portfolio framework</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A preliminary schema distinguishes observed projects with dated evidence, official plans and pipelines, and research scenarios. A synthetic pilot asks questions across coastal risk, water security, clean power, and distributed resilience.</dd>
+              <dt>What remains unknown</dt><dd>No real registry, geometry, cost, outcome, comparison, ranking, recommendation, allowlist, or admitted source exists.</dd>
+              <dt>Public form</dt><dd>The record classes and questions are described without showing synthetic rows that could be mistaken for real projects.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="projects-program-state" data-status="verified">
+            <span class="notebook-status">Verified</span>
+            <h3>Climate-project program state</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>Scope and vocabulary are defined for the research program.</dd>
+              <dt>What remains unknown</dt><dd>Every data-bearing, source, integrity, immutable-package, implementation, and publication step remains open.</dd>
+              <dt>Public form</dt><dd>The bounded program state is visible. An announcement, permit, or financing commitment is not proof that a project operates; a sponsor claim is not an independent outcome.</dd>
+            </dl>
+          </article>
+        </div>
+        <div class="source-context">
+          <strong>Official method context</strong>
+          <ul>
+            <li><a href="https://www.ipcc.ch/report/ar6/wg2/">IPCC AR6 Working Group II</a><small>Impacts, risk, and adaptation context; no Atlas project registry is implied.</small></li>
+            <li><a href="https://www.unep.org/en/publication-series/adaptation-gap-report">UNEP Adaptation Gap Report</a><small>Official report-series context only.</small></li>
+            <li><a href="https://projects.worldbank.org/en/projects-operations/projects-home">World Bank Projects &amp; Operations</a><small>Discovery context only; no project is admitted or endorsed by Climate Atlas.</small></li>
+          </ul>
+        </div>
+        <p class="question"><strong>Next question:</strong> How can observed projects, plans, cancelled work, and scenarios be compared without turning announcements into outcomes or incomplete evidence into rankings?</p>
+      </section>
+
+      <section class="topic" aria-labelledby="topic-countries">
+        <div class="topic-header">
+          <div><p class="eyebrow">Topic 09</p><h2 id="topic-countries" tabindex="-1">Countries and territories</h2><p>A bounded private cartographic pilot exists. It contains no country climate values and is not a released boundary or climate layer.</p></div>
+          <a class="back-to-index" href="#topic-index">Back to topic index</a>
+        </div>
+        <div class="work-grid">
+          <article class="work-card" id="countries-cartographic-pilot" data-status="preliminary">
+            <span class="notebook-status">Preliminary or unverified</span>
+            <h3>Natural Earth Admin-0 v5.1.1 cartographic pilot</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A bounded prototype explored name search, progressive labels, small-place fallback points, keyboard selection, antimeridian-aware navigation, and whole-feature dispute context.</dd>
+              <dt>What remains unknown</dt><dd>Public notice and worldview policy, independent cartographic review, full accessibility and device quality assurance, immutable packaging, and release authority remain open.</dd>
+              <dt>Public form</dt><dd>The navigation experiment is described. Fallback points are not area geometry; generalized shapes are not legal boundaries or a sovereignty position; selecting a place produces no country value, rank, trend, or recommendation.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="countries-private-derivative" data-status="withheld">
+            <span class="notebook-status">Withheld for privacy or redistribution</span>
+            <h3>Transformed derivative and feature-level review</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>A transformed country candidate and detailed feature review exist privately.</dd>
+              <dt>What remains unknown</dt><dd>Worldview policy, public notices, independent cartographic review, accessibility, device quality assurance, immutable packaging, and publication approval.</dd>
+              <dt>Public form</dt><dd>Only the source, version, experiment summary, neutral boundary disclaimer, and official Natural Earth links are public. The derivative, feature rows, screenshots, and internal review remain withheld.</dd>
+            </dl>
+          </article>
+        </div>
+        <div class="source-context">
+          <strong>Official source context</strong>
+          <ul>
+            <li><a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/">Natural Earth Admin-0 Countries</a><small>Official source context; no boundary package is approved for public Atlas use.</small></li>
+            <li><a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth terms of use</a><small>Official terms context.</small></li>
+            <li><a href="https://www.naturalearthdata.com/about/disputed-boundaries-policy/">Natural Earth disputed-boundaries policy</a><small>Official policy context; the Atlas takes no sovereignty position.</small></li>
+          </ul>
+        </div>
+        <p class="question"><strong>Next question:</strong> Which worldview and disputed-boundary conventions should be disclosed, and how can small places remain searchable without treating fallback points as area geometry?</p>
+      </section>
+
+      <section class="topic" aria-labelledby="topic-economics">
+        <div class="topic-header">
+          <div><p class="eyebrow">Topic 10</p><h2 id="topic-economics" tabindex="-1">Economics and prosperity</h2><p>This program consists of questions and comparison rules, not approved economic data, company profiles, rankings, scores, or recommendations.</p></div>
+          <a class="back-to-index" href="#topic-index">Back to topic index</a>
+        </div>
+        <div class="work-grid">
+          <article class="work-card" id="economics-future-program" data-status="planned">
+            <span class="notebook-status">Planned</span>
+            <h3>Future economics and prosperity program</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>Questions across six provisional families: economy and prosperity, national wealth, emissions accounts, industries and trade, companies, and climate-economic exposure or resilience.</dd>
+              <dt>What remains unknown</dt><dd>No first metric, crosswalk, selected source, dataset, rights decision, calculation, company profile, implementation, quality assurance, or approval exists.</dd>
+              <dt>Public form</dt><dd>The questions and boundaries are indexed. Three architectures remain open: an Atlas module, a linked economics site, or a staged hybrid.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="economics-comparison-guardrails" data-status="verified">
+            <span class="notebook-status">Verified</span>
+            <h3>Economic-comparison design guardrails</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>Checked design rules prohibit incompatible-year rankings, nearest-year substitution, hidden price or accounting bases, unsupported real-company profiles, and unsupported allegations.</dd>
+              <dt>What remains unknown</dt><dd>No synthetic implementation or real-provider pilot is approved.</dd>
+              <dt>Public form</dt><dd>The design boundary is public: GDP is not complete prosperity, wealth is a stock rather than income, and different emissions accounts cannot be silently mixed.</dd>
+            </dl>
+          </article>
+        </div>
+        <div class="source-context">
+          <strong>Official candidate references</strong>
+          <ul>
+            <li><a href="https://unstats.un.org/unsd/econstats/national-accounts/">United Nations National Accounts</a><small>Candidate context only; no Atlas metric is approved.</small></li>
+            <li><a href="https://datatopics.worldbank.org/world-development-indicators/">World Development Indicators</a><small>Candidate context only; no Atlas comparison is published.</small></li>
+            <li><a href="https://unfccc.int/process-and-meetings/transparency-and-reporting/greenhouse-gas-data">UNFCCC greenhouse-gas data</a><small>Official accounting context; no Atlas emissions series exists.</small></li>
+            <li><a href="https://edgar.jrc.ec.europa.eu/">EDGAR emissions database</a><small>Candidate context only.</small></li>
+            <li><a href="https://ghgprotocol.org/standards-guidance">Greenhouse Gas Protocol standards and guidance</a><small>Accounting-boundary context only.</small></li>
+          </ul>
+        </div>
+        <p class="question"><strong>Next question:</strong> Which first questions are comparable enough to answer, which accounting boundaries belong together, and should this work be integrated, linked, or staged separately?</p>
+      </section>
+
+      <section class="topic" aria-labelledby="topic-visitor-states">
+        <div class="topic-header">
+          <div><p class="eyebrow">Topic 11</p><h2 id="topic-visitor-states" tabindex="-1">Visitor states and text-first reading</h2><p>Interface work keeps data absence, map failure, date provenance, and source-flagged geography distinct rather than treating every blank or warning as the same condition.</p></div>
+          <a class="back-to-index" href="#topic-index">Back to topic index</a>
+        </div>
+        <div class="work-grid">
+          <article class="work-card" id="visitor-state-research" data-status="planned">
+            <span class="notebook-status">Planned</span>
+            <h3>Distinct visitor-state research</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>Acceptance designs distinguish a scientific data gap, a map-rendering limitation, an unverified provenance date, and source-flagged geographic context.</dd>
+              <dt>What remains unknown</dt><dd>The earlier preparation records do not prove present behavior, complete accessibility, or independent physical-device and screen-reader results.</dd>
+              <dt>Public form</dt><dd>The distinctions are public: blank is not automatically zero; map failure is not missing climate data; review date is not observation date; a whole-feature source flag is not a disputed-edge map.</dd>
+            </dl>
+          </article>
+          <article class="work-card" id="visitor-text-first-route" data-status="preliminary">
+            <span class="notebook-status">Preliminary or unverified</span>
+            <h3>Static text-first notebook route</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>This candidate route exposes status, evidence state, unknowns, public form, questions, and official source context without JavaScript, WebGL, map interaction, hover, popup, dialog, or canvas rendering.</dd>
+              <dt>What remains unknown</dt><dd>It does not reproduce every spatial relationship or point feature and does not establish complete screen-reader coverage, physical-device accessibility, or equivalence with every interactive layer dialog.</dd>
+              <dt>Public form</dt><dd>The route is a readable companion to the map and research library, not a replacement for the released Greenery map or a claim of accessibility certification.</dd>
+            </dl>
+          </article>
+        </div>
+        <p class="question"><strong>Next question:</strong> Which information is preserved in the text route, and which spatial relationships remain explicitly outside it?</p>
+      </section>
+
+      <section class="topic" aria-labelledby="topic-public-boundary">
+        <div class="topic-header">
+          <div><p class="eyebrow">Topic 12</p><h2 id="topic-public-boundary" tabindex="-1">Intentionally unrepublished material</h2><p>Some work is represented only by bounded descriptions because publishing the underlying material would cross the Atlas privacy or redistribution boundary.</p></div>
+          <a class="back-to-index" href="#topic-index">Back to topic index</a>
+        </div>
+        <div class="work-grid">
+          <article class="work-card" id="public-boundary-retained-material" data-status="withheld">
+            <span class="notebook-status">Withheld for privacy or redistribution</span>
+            <h3>Rights-sensitive and review material</h3>
+            <dl class="work-facts">
+              <dt>What exists</dt><dd>Underlying draft, provider, synthetic, source-admission, review, backup, failed-work, and superseded material is retained outside the public release for bounded review and project custody.</dd>
+              <dt>What remains unknown</dt><dd>Items require their own scientific, rights, privacy, provenance, accessibility, and publication decisions; retention does not make them release-ready.</dd>
+              <dt>Public form</dt><dd>Only non-sensitive descriptions and official public links are shown. Raw files, copied rights-unclear content, operational details, credentials, private locators, and source packages are not published.</dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <aside class="boundary-note" aria-labelledby="reading-boundary-title">
+        <h2 id="reading-boundary-title">How to read this notebook</h2>
+        <ul>
+          <li>A source link proves discoverability, not acquisition, admission, validation, endorsement, completeness, or permission to redistribute.</li>
+          <li>A checksum or verified route can protect identity within a stated scope; it does not prove scientific truth or fitness for a decision.</li>
+          <li>Missing, unavailable, zero, absent, transparent, and valid nonpositive values are different states.</li>
+          <li>No unfinished topic in this notebook is an active alert, forecast, public map layer, or emergency service.</li>
+        </ul>
+      </aside>
+
+      <footer>
+        <p><a href="./">Return to the Climate Atlas homepage</a> · <a href="#topic-index">Return to topic index</a></p>
+        <p>Public research notebook · Under construction · Work in progress</p>
+      </footer>
+    </main>
+  </body>
+</html>
