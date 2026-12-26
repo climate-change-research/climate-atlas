@@ -343,6 +343,23 @@
           scroll-behavior: auto;
         }
       }
+      .status-index details {
+        margin-top: 0.8rem;
+        padding: 0.75rem 1rem;
+        border: 1px solid rgba(174, 213, 195, 0.28);
+        border-radius: 0.5rem;
+      }
+      .status-index summary {
+        cursor: pointer;
+        min-height: 2.75rem;
+        padding: 0.5rem 0;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+      .status-index summary:focus-visible {
+        outline: 2px solid #7ee0ac;
+        outline-offset: 0.2rem;
+      }
     </style>
   </head>
   <body>
@@ -357,10 +374,11 @@
         <p class="eyebrow">Climate Atlas · public research record</p>
         <h1>Research notebook — work in progress</h1>
         <p class="deck">
-          Each item states what exists, what remains unknown, and what the public can read now. Status describes the named work—not whether a map layer has been released. A candidate source link does not mean Climate Atlas acquired, analyzed, endorsed, or published that dataset.
+          Each item states what exists, what remains unknown, and what the public can read now. Status describes the named work—not whether a map layer has been released. The Atlas library labels the publication maturity of a topic; this notebook labels each individual item. A verified source identity or method check does not mean a map of that topic is live. A candidate source link does not mean Climate Atlas acquired, analyzed, endorsed, or published that dataset.
         </p>
         <div class="top-actions">
           <a class="button-link" href="#topic-index">Browse topics</a>
+          <a class="button-link secondary" href="#status-index">Browse by status</a>
           <a class="button-link secondary" href="./">Return to the Climate Atlas</a>
         </div>
       </header>
@@ -408,12 +426,68 @@
         </ul>
       </nav>
 
+      <section class="topic-index status-index" id="status-index" aria-labelledby="status-index-title">
+        <h2 id="status-index-title">Find entries by status</h2>
+        <p>All 35 entries remain below. Expand a group to jump directly to an entry. Status describes the item, not a released map.</p>
+        <details data-index-status="verified"><summary>Verified (8)</summary>
+          <ul>
+            <li><a href="#fire-bounded-review">Bounded Fire artifact review</a></li>
+            <li><a href="#ice-sea-ice-index-route">NSIDC Sea Ice Index v4 identity and route</a></li>
+            <li><a href="#change-five-quantities">Five-quantity interpretation boundary</a></li>
+            <li><a href="#temperature-observation-context">GISTEMP and HadCRUT observation-context audit</a></li>
+            <li><a href="#temperature-ipcc-history">Bounded IPCC assessment-history catalog</a></li>
+            <li><a href="#temperature-wmo-current">WMO current-indicator link index</a></li>
+            <li><a href="#projects-program-state">Climate-project program state</a></li>
+            <li><a href="#economics-comparison-guardrails">Economic-comparison design guardrails</a></li>
+          </ul>
+        </details>
+        <details data-index-status="preliminary"><summary>Preliminary or unverified (13)</summary>
+          <ul>
+            <li><a href="#greenery-reading-dates">NDVI reading and date experiments</a></li>
+            <li><a href="#greenery-transparency">NDVI transparency investigation</a></li>
+            <li><a href="#greenery-catalog-discovery">Metadata-only MOD13A3 catalog discovery</a></li>
+            <li><a href="#ice-g02202-method">G02202 Version 6 no-download method experiment</a></li>
+            <li><a href="#ice-assessment-index">Partial cryosphere assessment index</a></li>
+            <li><a href="#change-20cr-method">20CRv3 member-first heat method</a></li>
+            <li><a href="#temperature-ipcc-qualitative">Partial IPCC qualitative extraction</a></li>
+            <li><a href="#temperature-wmo-history">Partial WMO historical qualitative work</a></li>
+            <li><a href="#oceans-method-foundation">Ocean indicator and method foundation</a></li>
+            <li><a href="#oceans-noaa-recipes">NOAA ocean-heat and thermosteric recipes</a></li>
+            <li><a href="#projects-synthetic-first">Synthetic-first portfolio framework</a></li>
+            <li><a href="#countries-cartographic-pilot">Natural Earth Admin-0 v5.1.1 cartographic pilot</a></li>
+            <li><a href="#visitor-text-first-route">Static text-first notebook route</a></li>
+          </ul>
+        </details>
+        <details data-index-status="planned"><summary>Planned (9)</summary>
+          <ul>
+            <li><a href="#greenery-modis-viirs-bridge">MODIS and VIIRS vegetation bridge</a></li>
+            <li><a href="#fire-firms-review">FIRMS active-fire and hotspot review</a></li>
+            <li><a href="#fire-burned-area-review">MCD64A1 burned-area review</a></li>
+            <li><a href="#change-annual-extrema">Annual-extrema architecture</a></li>
+            <li><a href="#change-vegetation-hindcast">Historical vegetation hindcast</a></li>
+            <li><a href="#oceans-provider-candidates">Provider candidates not included in Climate Atlas</a></li>
+            <li><a href="#rainfall-source-method-review">Rainfall and water source-method review</a></li>
+            <li><a href="#economics-future-program">Future economics and prosperity program</a></li>
+            <li><a href="#visitor-state-research">Distinct visitor-state research</a></li>
+          </ul>
+        </details>
+        <details data-index-status="withheld"><summary>Withheld for privacy or redistribution (5)</summary>
+          <ul>
+            <li><a href="#greenery-class-sidecar">Separate display-class sidecar experiment</a></li>
+            <li><a href="#ice-fail-closed">Fail-closed “no estimate” control</a></li>
+            <li><a href="#ice-hadisst-design">HadISST historical-comparison design</a></li>
+            <li><a href="#countries-private-derivative">Transformed derivative and feature-level review</a></li>
+            <li><a href="#public-boundary-retained-material">Rights-sensitive and review material</a></li>
+          </ul>
+        </details>
+      </section>
+
       <section class="topic" aria-labelledby="topic-greenery">
         <div class="topic-header">
           <div>
             <p class="eyebrow">Topic 01</p>
             <h2 id="topic-greenery" tabindex="-1">Earth’s Greenery and historical vegetation</h2>
-            <p>The released July 2026 Greenery map remains unchanged. These entries describe reading, display, catalog, and cross-sensor experiments around that fixed evidence.</p>
+            <p>The released Earth’s Greenery map remains unchanged. Observation periods, source-compilation periods and reporting dates vary across its nine separately displayed layers. Terrestrial cover, cropland and permanent wetlands share the same 2024 classification. July 2026 is the observation period of the monthly NDVI composite, not of the entire map. These entries describe reading, display, catalog, and cross-sensor experiments around that fixed evidence.</p>
           </div>
           <a class="back-to-index" href="#topic-index">Back to topic index</a>
         </div>
@@ -467,7 +541,7 @@
         <div class="source-context">
           <strong>Official source context</strong>
           <ul>
-            <li><a href="https://doi.org/10.5067/MODIS/MOD13A3.061">MODIS/Terra Vegetation Indices Monthly L3 Global 1km SIN Grid V061 (MOD13A3.061) — DOI record</a><small>Canonical record; automated access may be blocked. Reference only, not included in Climate Atlas.</small></li>
+            <li><a href="https://doi.org/10.5067/MODIS/MOD13A3.061">MODIS/Terra Vegetation Indices Monthly L3 Global 1km SIN Grid V061 (MOD13A3.061) — DOI record</a><small>Canonical record; automated access may be blocked. The released NDVI image uses a fixed July 2026 GIBS rendering of MOD13A3.061. The public display package does not distribute the native analytical grid or native quality flags. The separate metadata-only catalog experiment did not validate native pixel values or quality flags.</small></li>
             <li><a href="https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=MOD13A3&amp;version=061&amp;page_size=5">MOD13A3.061 — exact NASA CMR product record</a><small>Official automation-friendly fallback; reference only.</small></li>
             <li><a href="https://search.earthdata.nasa.gov/search/granules?p=C2327962326-LPCLOUD">MOD13A3.061 — NASA Earthdata Search</a><small>Official discovery fallback for the precise product identity; no Atlas acquisition is implied.</small></li>
             <li><a href="https://gibs.earthdata.nasa.gov/colormaps/v1.3/MODIS_L3_NDVI.xml">NASA GIBS MODIS NDVI colour map</a><small>Official display context for the current fixed image.</small></li>
@@ -638,7 +712,7 @@
           <ul>
             <li><a href="https://psl.noaa.gov/data/20thC_Rean/">NOAA 20th Century Reanalysis</a><small>Method candidate; no provider files or Atlas result are included.</small></li>
             <li><a href="https://www.ncei.noaa.gov/products/climate-data-records/normalized-difference-vegetation-index">NOAA AVHRR–VIIRS NDVI Climate Data Record</a><small>Historical vegetation candidate context only.</small></li>
-            <li><a href="https://doi.org/10.5067/MODIS/MOD13A3.061">NASA MOD13A3.061</a><small>Canonical reference; automated access may be blocked and the product is not included in the Atlas.</small></li>
+            <li><a href="https://doi.org/10.5067/MODIS/MOD13A3.061">NASA MOD13A3.061</a><small>Canonical reference; automated access may be blocked. The released NDVI image uses a fixed July 2026 GIBS rendering of MOD13A3.061; native pixel values and quality flags have not been validated by the separate catalog experiment.</small></li>
             <li><a href="https://luh.umd.edu/">Land-Use Harmonization 2</a><small>Candidate land-use context only; no Atlas package exists.</small></li>
           </ul>
         </div>
