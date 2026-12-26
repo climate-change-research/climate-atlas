@@ -22,9 +22,9 @@
       "sha256": "4767fb610204f72ad48a77603be8a88f699b0690a62cda328a444773660a4f89"
     },
     {
-      "path": "assets/index-tgATPf2H.js",
-      "size_bytes": 1024208,
-      "sha256": "f805cd0499ea2a51bbfcc3f4a80d1aaf394a3536457d5eb1e2d48d20f7e2ea22"
+      "path": "assets/index-FXfLY9Yr.js",
+      "size_bytes": 1024515,
+      "sha256": "a8050acabc756ce3ae63812338ff4d79571cd551f0918482d09ddc90b312cf5a"
     },
     {
       "path": "assets/maplibre-gl-worker-5lTrTa-q.js",
@@ -103,8 +103,8 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 25310,
-      "sha256": "55d27ee57b084c43886bcab1c6f0dc165dd4bb1f821d79d225e6261d0ff24589"
+      "size_bytes": 26875,
+      "sha256": "f00d61438d7282002b2c2350141e76d5bcaed1f7e197d066a8e36baff282f7c3"
     },
     {
       "path": "licenses/maplibre-gl-LICENSE.txt",
@@ -118,8 +118,8 @@
     },
     {
       "path": "research-notebook.html",
-      "size_bytes": 63413,
-      "sha256": "ab6f0834f75337f59e5feabfae4b43ae2e8f477144988971625ed53c5fbb9be1"
+      "size_bytes": 69133,
+      "sha256": "d9a3a037bccc25b1d06e9048056ddd3d35b44bcb800aebf4ab1a176630fed32d"
     }
   ]
 }
